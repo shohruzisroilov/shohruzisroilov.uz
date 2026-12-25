@@ -61,8 +61,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     creator: "@shohruzdev",
   },
-  // Bing Webmaster Tools ownership check: must stay for the site to remain verified
-  verification: { other: { "msvalidate.01": "A88DB37AEDF322618E3FE5453413C5A1" } },
+  // Bing and Yandex Webmaster ownership checks: must stay for the site to remain verified
+  verification: {
+    yandex: "22fc1326ef7b625e",
+    other: { "msvalidate.01": "A88DB37AEDF322618E3FE5453413C5A1" },
+  },
   robots: {
     index: true,
     follow: true,
