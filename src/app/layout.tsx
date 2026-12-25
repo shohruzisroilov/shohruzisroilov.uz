@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,8 @@ const geist = localFont({
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
+
+const GTM_ID = "GTM-P26TF8PK";
 
 const SITE_NAME = "Shohruz Isroilov";
 const DESCRIPTION =
@@ -145,6 +148,15 @@ export default function RootLayout({
             <Analytics />
           </LanguageProvider>
         </ThemeProvider>
+        <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
