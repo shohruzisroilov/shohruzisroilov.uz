@@ -1,5 +1,5 @@
 ---
-title: "10000 soat qoydasi"
+title: "10000 soat qoidasi"
 date: 2026-08-23
 updated: 2026-08-29
 ---

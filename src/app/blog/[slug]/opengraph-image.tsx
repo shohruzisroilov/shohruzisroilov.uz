@@ -80,7 +80,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
           }}
         >
           <span>shohruzisroilov.uz</span>
-          <span>Frontend Developer</span>
+          <span>Founder at AsosSoft.uz</span>
         </div>
       </div>
     ),
