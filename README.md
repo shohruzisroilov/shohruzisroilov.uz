@@ -66,7 +66,7 @@ published: false # optional, hides a draft
 Post body in Markdown.
 ```
 
-Images go in `public/images` and are referenced as `![alt](/images/name.jpg)`. Commit and push to publish.
+Images go in `public/images` and are referenced as `![alt](/images/name.jpg)`. Commit and push to publish. Once the deploy is live, run `npm run indexnow` to notify Bing and Yandex.
 
 ## 📦 Deployment
 

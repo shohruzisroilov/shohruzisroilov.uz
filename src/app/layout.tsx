@@ -21,7 +21,7 @@ const GTM_ID = "GTM-P26TF8PK";
 
 const SITE_NAME = "Shohruz Isroilov";
 const DESCRIPTION =
-  "Shohruz Isroilov — Founder at AsosSoft.uz.";
+  "Shohruz Isroilovning shaxsiy sayti va blogi. AsosSoft.uz asoschisi. Maqolalar, qaydlar va barcha rasmiy ijtimoiy tarmoq havolalari shu yerda.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -109,7 +109,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: BASE_URL,
       description: DESCRIPTION,
-      inLanguage: "en",
+      inLanguage: "uz",
       publisher: { "@id": `${BASE_URL}/#person` },
     },
   ],

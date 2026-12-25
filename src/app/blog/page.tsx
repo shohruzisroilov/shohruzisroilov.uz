@@ -4,7 +4,7 @@ import BlogClient from "./blog-client";
 import type { Metadata } from "next";
 
 const description =
-  "Shohruz Isroilov — Maqolalar va qaydlar.";
+  "Shohruz Isroilov blogi: maqolalar va qaydlar. Barcha yozuvlar yil va oylar bo'yicha tartiblangan, eng yangilari yuqorida.";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -15,12 +15,16 @@ export const metadata: Metadata = {
     title: "Blog · Shohruz Isroilov",
     description,
     url: "/blog",
+    siteName: "Shohruz Isroilov",
+    locale: "uz_UZ",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog · Shohruz Isroilov",
     description,
+    images: ["/opengraph-image"],
   },
 };
 

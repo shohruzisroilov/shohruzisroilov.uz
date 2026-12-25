@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LinksView } from "./links-view";
-
 import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,11 +17,13 @@ export const metadata: Metadata = {
     siteName: "Shohruz Isroilov",
     locale: "uz_UZ",
     type: "profile",
+    images: ["/opengraph-image"],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Shohruz Isroilov · Barcha havolalar",
     description: "Shohruz Isroilovning rasmiy havolalari va sahifalari.",
+    images: ["/opengraph-image"],
   },
 };
 
