@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Grid } from "lucide-react";
 import { useLanguage } from "@/components/layout/language-provider";
-import { Post } from "@/types";
+import type { PostMeta } from "@/types";
 
 export function PostFooter({
   slug,
   allPosts,
 }: {
   slug: string;
-  allPosts: Post[];
+  allPosts: PostMeta[];
 }) {
   const { t } = useLanguage();
 

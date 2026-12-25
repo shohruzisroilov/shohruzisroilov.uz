@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug } from "@/lib/actions/posts";
+import { getPostBySlug } from "@/lib/posts";
 
 export const alt = "Shohruz Isroilov — Blog";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug).catch(() => null);
+  const post = getPostBySlug(params.slug);
   const title = post?.title ?? "Shohruz's blog";
 
   return new ImageResponse(

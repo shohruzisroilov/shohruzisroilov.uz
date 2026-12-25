@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Post } from "@/types";
+import type { PostMeta } from "@/types";
 import { useLanguage } from "@/components/layout/language-provider";
 
-export function LatestPosts({ posts }: { posts: Post[] }) {
+export function LatestPosts({ posts }: { posts: PostMeta[] }) {
   const { t, formatDate } = useLanguage();
 
   if (!posts.length) return null;

@@ -6,17 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "postinstall": "prisma generate",
-    "reset-password": "node scripts/reset-password.js"
+    "lint": "next lint"
   },
   "dependencies": {
-    "@ant-design/icons": "^6.2.2",
-    "@ant-design/nextjs-registry": "^1.3.0",
-    "@prisma/client": "^6.19.3",
     "@vercel/analytics": "^2.0.1",
-    "antd": "^6.3.7",
-    "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.38.0",
@@ -24,21 +17,15 @@
     "lucide-react": "0.447.0",
     "marked": "^18.0.5",
     "next": "14.2.16",
-    "next-auth": "^4.24.14",
     "next-themes": "^0.4.6",
-    "prisma": "^6.19.3",
     "react": "^18",
     "react-dom": "^18",
-    "react-quill-new": "^3.8.3",
-    "recharts": "^3.8.1",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
     "shiki": "^4.0.2",
-    "tailwind-merge": "^3.5.0",
-    "zod": "^4.4.2"
+    "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",

@@ -6,7 +6,7 @@ A modern, minimalist, and high-performance personal developer portfolio and blog
 
 - **Next.js 14 App Router**: Utilizing the latest features for optimal performance and developer experience.
 - **Minimalist Design**: A clean, typography-focused aesthetic that puts content first.
-- **Dynamic Blog**: Fully functional blog with MDX support for rich content delivery.
+- **File-based Blog**: Every post is a Markdown file in `src/content/blog`. No database, no environment variables.
 - **Filterable Portfolio**: Showcase of projects with category filtering and detailed views.
 - **Experience Timeline**: Professional journey and education presented in a clean, interactive timeline.
 - **AI Integration**: Specialized section highlighting expertise in AI, Prompt Engineering, and modern AI tools.
@@ -50,6 +50,23 @@ yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## ✍️ Adding a Post
+
+Create `src/content/blog/<slug>.md` — the file name becomes the URL (`/blog/<slug>`):
+
+```md
+---
+title: "Post title"
+date: 2026-12-25
+updated: 2026-12-26 # optional
+published: false # optional, hides a draft
+---
+
+Post body in Markdown.
+```
+
+Images go in `public/images` and are referenced as `![alt](/images/name.jpg)`. Commit and push to publish.
 
 ## 📦 Deployment
 

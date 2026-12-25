@@ -1,10 +1,9 @@
 import { MetadataRoute } from "next";
-import { getPosts } from "@/lib/actions/posts";
+import { getPosts } from "@/lib/posts";
+import { BASE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPosts();
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL,                   lastModified: new Date(), changeFrequency: "weekly",  priority: 1.0 },
@@ -14,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt),
+    lastModified: new Date(post.updated),
     changeFrequency: "weekly",
     priority: 0.8,
   }));

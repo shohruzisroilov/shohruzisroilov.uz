@@ -1,8 +1,7 @@
 import { bundledLanguages, codeToHtml } from "shiki";
 
-// Posts arrive as two shapes: markdown run through `marked`, which emits
-// <pre><code class="language-x">, and Quill HTML, which emits a bare
-// <pre class="ql-syntax">. Both are matched here.
+// `marked` emits <pre><code class="language-x"> for fenced blocks; a bare <pre>
+// written as HTML inside a post is matched too.
 const PRE_BLOCK = /<pre([^>]*)>(?:\s*<code([^>]*)>)?([\s\S]*?)(?:<\/code>\s*)?<\/pre>/g;
 
 // The code inside a <pre> is HTML-escaped; Shiki needs the original source.

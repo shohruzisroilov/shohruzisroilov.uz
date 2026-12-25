@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
+import { BASE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SOCIALS } from "@/components/ui/brand-icons";
 
@@ -15,8 +16,6 @@ const geist = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist",
 });
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
 
 const GTM_ID = "GTM-P26TF8PK";
 

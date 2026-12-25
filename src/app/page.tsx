@@ -1,16 +1,12 @@
 import { Hero } from "@/components/sections/hero";
 import { LatestPosts } from "@/components/sections/latest-posts";
-import { getPublishedPosts } from "@/lib/actions/posts";
+import { getPosts } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const { posts } = await getPublishedPosts(0, 3);
-
+export default function Home() {
   return (
     <div className="flex flex-col flex-grow">
       <Hero />
-      <LatestPosts posts={posts} />
+      <LatestPosts posts={getPosts().slice(0, 3)} />
     </div>
   );
 }

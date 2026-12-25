@@ -3,18 +3,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useState, useCallback, useEffect, useRef } from "react";
-import { Post } from "@/types";
-import { loadMorePosts } from "./actions";
+import type { PostMeta } from "@/types";
 import { useLanguage } from "@/components/layout/language-provider";
 
-// How many batches load automatically on scroll before the reader has to ask
-// for more. Keeps the footer reachable on long archives.
-const AUTO_LOAD_LIMIT = 2;
-
 // Group a year's posts by month, newest month first
-function groupByMonth(list: Post[]) {
-  const byMonth: Record<number, Post[]> = {};
+function groupByMonth(list: PostMeta[]) {
+  const byMonth: Record<number, PostMeta[]> = {};
   list.forEach((post) => {
     const month = new Date(post.date).getMonth();
     if (!byMonth[month]) byMonth[month] = [];
@@ -26,52 +20,8 @@ function groupByMonth(list: Post[]) {
     .map((month) => ({ month, posts: byMonth[month] }));
 }
 
-export default function BlogClient({
-  initialPosts,
-  total,
-}: {
-  initialPosts: Post[];
-  total: number;
-}) {
+export default function BlogClient({ posts }: { posts: PostMeta[] }) {
   const { t, formatDate } = useLanguage();
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
-  const [loading, setLoading] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
-
-  const hasMore = posts.length < total;
-
-  const loadMore = useCallback(async () => {
-    setLoading(true);
-    try {
-      const more = await loadMorePosts(posts.length);
-      setPosts((prev) => {
-        const seen = new Set(prev.map((p) => p.slug));
-        return [...prev, ...more.filter((p) => !seen.has(p.slug))];
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [posts.length]);
-
-  const autoLoadsUsed = useRef(0);
-  const autoLoadExhausted = autoLoadsUsed.current >= AUTO_LOAD_LIMIT;
-
-  useEffect(() => {
-    if (!hasMore || autoLoadsUsed.current >= AUTO_LOAD_LIMIT) return;
-    const el = sentinelRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !loading) {
-          autoLoadsUsed.current += 1;
-          loadMore();
-        }
-      },
-      { rootMargin: "200px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasMore, loading, loadMore]);
 
   const byYear = [...posts]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
@@ -82,7 +32,7 @@ export default function BlogClient({
         acc[year].push(post);
         return acc;
       },
-      {} as Record<number, Post[]>,
+      {} as Record<number, PostMeta[]>,
     );
 
   const years = Object.keys(byYear)
@@ -130,7 +80,7 @@ export default function BlogClient({
                           </h2>
 
                           <div className="space-y-0.5">
-                            {monthPosts.map((post: Post, index: number) => (
+                            {monthPosts.map((post, index) => (
                               <motion.article
                                 key={post.slug}
                                 layout
@@ -170,35 +120,6 @@ export default function BlogClient({
                 )}
               </AnimatePresence>
             </div>
-
-            {/* Load more */}
-            {hasMore && (
-              <div ref={sentinelRef} className="flex justify-center py-8">
-                {loading ? (
-                  <div
-                    className="flex items-center gap-1.5 text-muted-foreground/60"
-                    role="status"
-                    aria-label="Loading more posts"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-bounce" />
-                  </div>
-                ) : (
-                  autoLoadExhausted && (
-                    <button
-                      onClick={loadMore}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border text-sm font-medium cursor-pointer hover:bg-surface-soft transition-all active:scale-[0.98]"
-                    >
-                      {t.blog.loadMore}
-                      <span className="text-muted-foreground text-xs">
-                        {posts.length} / {total}
-                      </span>
-                    </button>
-                  )
-                )}
-              </div>
-            )}
           </div>
 
           {/* Sidebar */}

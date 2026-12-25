@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LinksView } from "./links-view";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.shohruzisroilov.uz";
+import { BASE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Havolalar",

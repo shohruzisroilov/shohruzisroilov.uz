@@ -1,9 +1,7 @@
-import { getPublishedPosts } from "@/lib/actions/posts";
+import { getPosts } from "@/lib/posts";
 import BlogClient from "./blog-client";
 
 import type { Metadata } from "next";
-
-export const dynamic = "force-dynamic";
 
 const description =
   "Shohruz Isroilov — Maqolalar va qaydlar.";
@@ -26,8 +24,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogPage() {
-  const { posts, total } = await getPublishedPosts();
-
-  return <BlogClient initialPosts={posts} total={total} />;
+export default function BlogPage() {
+  return <BlogClient posts={getPosts()} />;
 }

@@ -1,14 +1,10 @@
-export interface Post {
-  id: string;
+export interface PostMeta {
   slug: string;
   title: string;
-  content: string;
-  date: Date | string;
-  published: boolean;
-  createdAt: Date | string;
-  updatedAt: Date | string;
+  date: string;
+  updated: string;
 }
 
-export interface Stats {
-  totalPosts: number;
+export interface Post extends PostMeta {
+  content: string;
 }

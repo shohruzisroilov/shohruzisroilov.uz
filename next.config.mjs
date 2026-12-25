@@ -8,6 +8,11 @@ const nextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
+  // Bundle blog posts (src/content/blog/*.md) as plain strings.
+  webpack(config) {
+    config.module.rules.push({ test: /\.md$/, type: "asset/source" });
+    return config;
+  },
   async redirects() {
     return [
       {
