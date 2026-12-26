@@ -1,91 +1,61 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Grid } from "lucide-react";
 import { useLanguage } from "@/components/layout/language-provider";
+import { CHANNEL_URL, CONTACT_HANDLE, CONTACT_URL, NAME, USERNAME } from "@/lib/profile";
 import type { PostMeta } from "@/types";
 
-export function PostFooter({
-  slug,
-  allPosts,
-}: {
-  slug: string;
-  allPosts: PostMeta[];
-}) {
+/** `posts` are newest first. */
+export function PostFooter({ slug, posts }: { slug: string; posts: PostMeta[] }) {
   const { t } = useLanguage();
-
-  const sortedPosts = [...allPosts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
-  const currentIndex = sortedPosts.findIndex((p) => p.slug === slug);
-  const prevPost = sortedPosts[currentIndex + 1];
-  const nextPost = sortedPosts[currentIndex - 1];
+  const index = posts.findIndex((p) => p.slug === slug);
+  const neighbours = [
+    { label: t.blog.previous, post: posts[index + 1] },
+    { label: t.blog.next, post: posts[index - 1] },
+  ].filter((n) => n.post);
 
   return (
-    <footer className="mt-16 pt-10 border-t border-border">
-      <div className="flex items-center justify-between md:grid md:grid-cols-3 gap-4 md:gap-6">
-        {/* Previous Post (Older) */}
-        <div className="flex justify-start">
-          {prevPost ? (
-            <Link
-              href={`/blog/${prevPost.slug}`}
-              className="group flex items-center gap-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-              title={`${t.blog.previous}: ${prevPost.title}`}
-            >
-              <div className="w-9 h-9 rounded-xl border border-border flex items-center justify-center group-hover:border-foreground/20 group-hover:bg-surface-soft transition-all">
-                <ArrowLeft size={15} strokeWidth={2.5} className="group-hover:-translate-x-0.5 transition-transform" />
-              </div>
-              <span className="hidden md:block">{t.blog.previous}</span>
-            </Link>
-          ) : (
-            <div className="w-9 md:w-auto" />
-          )}
-        </div>
-
-        {/* See All */}
-        <div className="flex justify-center">
-          <Link
-            href="/blog"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-soft border border-border text-xs font-semibold hover:bg-surface-muted transition-all"
-          >
-            <Grid size={14} strokeWidth={2} />
-            {t.blog.allPosts}
-          </Link>
-        </div>
-
-        {/* Next Post (Newer) */}
-        <div className="flex justify-end">
-          {nextPost ? (
-            <Link
-              href={`/blog/${nextPost.slug}`}
-              className="group flex items-center gap-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-              title={`${t.blog.next}: ${nextPost.title}`}
-            >
-              <span className="hidden md:block">{t.blog.next}</span>
-              <div className="w-9 h-9 rounded-xl border border-border flex items-center justify-center group-hover:border-foreground/20 group-hover:bg-surface-soft transition-all">
-                <ArrowRight size={15} strokeWidth={2.5} className="group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </Link>
-          ) : (
-            <div className="w-9 md:w-auto" />
-          )}
-        </div>
-      </div>
-
-      {/* Contact note */}
-      <div className="mt-12 p-5 rounded-2xl border border-border bg-surface-soft/40 text-center">
-        <p className="text-sm text-muted-foreground">
-          {t.blog.foundMistake}{" "}
-          <a
-            href="https://t.me/shohruz_isroilov"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-foreground hover:underline underline-offset-2"
-          >
-            @shohruz_isroilov
+    <footer className="mt-16 border-t border-line pt-8 md:mt-20">
+      <div className="flex items-center gap-4">
+        <Image
+          src="/images/avatar.webp"
+          alt=""
+          width={64}
+          height={64}
+          className="h-16 w-16 rounded-full object-cover"
+        />
+        <div>
+          <p className="text-lg font-extrabold leading-tight tracking-[-0.03em]">{NAME}</p>
+          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">
+            {USERNAME}
           </a>
-        </p>
+        </div>
       </div>
+      <p className="mt-6">
+        {t.blog.mistake}{" "}
+        <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="link">
+          {CONTACT_HANDLE}
+        </a>
+      </p>
+
+      {neighbours.length > 0 && (
+        <ul className="mt-12 border-t border-line">
+          {neighbours.map(({ label, post }) => (
+            <li key={post.slug} className="border-b border-line">
+              <Link href={`/blog/${post.slug}`} className="group block py-6">
+                <span className="note block">{label}</span>
+                <span lang="uz" className="size-row mt-1 block font-extrabold leading-tight tracking-[-0.03em] group-hover:text-accent">
+                  {post.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href="/blog" className="button mt-10">
+        {t.blog.all}
+      </Link>
     </footer>
   );
 }

@@ -13,9 +13,11 @@ export function ConditionalLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-grow flex flex-col">{children}</main>
+      <main id="main" className="flex flex-grow flex-col">
+        {children}
+      </main>
       <Footer />
     </div>
   );

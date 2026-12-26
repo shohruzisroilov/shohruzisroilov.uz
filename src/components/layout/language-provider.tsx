@@ -1,13 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { Language, translations, formatDate } from "@/lib/i18n/translations";
+import { LANGUAGES, formatDate, translations, type Language } from "@/lib/i18n/translations";
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: typeof translations["uz"];
-  formatDate: (date: Date | string | number, formatStr: string) => string;
+  t: (typeof translations)[Language];
+  formatDate: (date: Date | string | number) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -18,28 +18,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("uz");
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-    if (saved && (saved === "uz" || saved === "ru" || saved === "en")) {
-      setLanguageState(saved);
-      document.documentElement.lang = saved;
-    } else {
-      setLanguageState("uz");
-      document.documentElement.lang = "uz";
+    const saved = LANGUAGES.find((l) => l.code === localStorage.getItem(STORAGE_KEY));
+    if (saved) {
+      setLanguageState(saved.code);
+      document.documentElement.lang = saved.code;
     }
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEY, lang);
-      document.documentElement.lang = lang;
-    }
-  };
-
-  const t = translations[language] || translations.uz;
-
-  const formatDateLocalized = (date: Date | string | number, formatStr: string) => {
-    return formatDate(date, formatStr, language);
+    localStorage.setItem(STORAGE_KEY, lang);
+    document.documentElement.lang = lang;
   };
 
   return (
@@ -47,8 +36,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       value={{
         language,
         setLanguage,
-        t,
-        formatDate: formatDateLocalized,
+        t: translations[language],
+        formatDate: (date) => formatDate(date, language),
       }}
     >
       {children}

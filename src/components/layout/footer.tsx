@@ -1,106 +1,71 @@
 "use client";
 
-import Link from "next/link";
-import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
+import { useState } from "react";
 import { useLanguage } from "@/components/layout/language-provider";
+import { NAME, SOCIALS } from "@/lib/profile";
+import { cn } from "@/lib/utils";
+
+const ROWS = 5;
+const COPIES = 6;
+
+/** The brand pattern: rows of the name, all dim but one. The one under the pointer lights up. */
+function NamePattern() {
+  const [lit, setLit] = useState("2-1");
+
+  return (
+    <div
+      aria-hidden="true"
+      className="title select-none overflow-hidden whitespace-nowrap text-[clamp(2.75rem,7.4vw,7.5rem)] !leading-[1.22]"
+    >
+      {Array.from({ length: ROWS }, (_, row) => (
+        <div key={row} className={cn("flex", row % 2 ? "-ml-[4.1em]" : "-ml-[7.3em] sm:-ml-[6.4em]")}>
+          {Array.from({ length: COPIES }, (_, copy) => {
+            const id = `${row}-${copy}`;
+            return (
+              <span
+                key={id}
+                onPointerEnter={() => setLit(id)}
+                className={cn(
+                  "shrink-0 pr-[0.55em] transition-colors duration-300",
+                  lit === id ? "text-accent" : "text-tile",
+                )}
+              >
+                {NAME}
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function Footer() {
-  const year = new Date().getFullYear();
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-border">
-      <div className="container-portfolio py-10 md:py-12">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
-          {/* Brand */}
-          <div className="max-w-xs">
-            <Link
-              href="/"
-              className="font-geist text-[17px] tracking-tight hover:opacity-80 transition-opacity"
-            >
-              <span className="font-medium text-muted-foreground">{t.nav.brandName}</span>{" "}
-              <span className="font-bold text-foreground">{t.nav.brandSub}</span>
-            </Link>
-
-            {/* Social icons */}
-            <div className="flex items-center gap-1 mt-4 -ml-1.5">
-              {SOCIALS.map((s) => (
-                <Link
-                  key={s.key}
+    <footer className="tone-ink">
+      <NamePattern />
+      <div className="wrap flex flex-col justify-between gap-x-10 gap-y-4 py-8 md:flex-row md:items-center">
+        <p className="note">
+          © {new Date().getFullYear()} {NAME}
+        </p>
+        <nav aria-label={t.links.title}>
+          <ul className="-mx-3 flex flex-wrap">
+            {SOCIALS.map((s) => (
+              <li key={s.key}>
+                <a
                   href={s.href}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
+                  rel="me noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center px-3 transition-colors hover:text-accent"
                 >
-                  <BrandIcon path={LOGO[s.key]} size={16} />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Nav links */}
-          <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
-            <nav className="flex flex-col gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                {t.footer.explore}
-              </span>
-              <Link
-                href="/"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.home}
-              </Link>
-              <Link
-                href="/blog"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.blog}
-              </Link>
-              <Link
-                href="/links"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.links}
-              </Link>
-            </nav>
-
-            <nav className="flex flex-col gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                {t.footer.contact}
-              </span>
-              <a
-                href="https://t.me/shohruzisroilov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                Telegram
-              </a>
-              <a
-                href="https://www.instagram.com/shohruz_usmonovich/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.youtube.com/@Shohruz_Isroilov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                YouTube
-              </a>
-            </nav>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-border flex items-center justify-center text-xs text-muted-foreground/60">
-          <span>© {year} {t.links.title}. {t.footer.rightsReserved}</span>
-        </div>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

@@ -1,153 +1,113 @@
+/* The post body sits in the right-hand column, on the same line as every ruled list. */
 .blog-content {
-  color: color-mix(in srgb, var(--foreground) 85%, transparent);
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  max-width: 100%;
-  overflow-wrap: break-word;
-  word-break: normal;
-  hyphens: none;
-}
-
-.blog-content * {
-  max-width: 100%;
-}
-
-.blog-content h1 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  margin: 3rem 0 1.25rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-
-.blog-content h2 {
-  font-size: 1.4375rem;
-  font-weight: 700;
-  margin: 2.75rem 0 1rem;
-  padding-bottom: 0.625rem;
-  border-bottom: 1px solid var(--border);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--foreground);
-}
-
-.blog-content h3 {
   font-size: 1.1875rem;
-  font-weight: 700;
-  margin: 2rem 0 0.75rem;
-  letter-spacing: -0.01em;
-  color: var(--foreground);
+  line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
+@media (min-width: 1024px) {
+  .blog-content {
+    max-width: 42rem;
+    box-sizing: content-box;
+    margin-left: calc((100% - 3rem) * 5 / 12 + 3rem);
+  }
+}
+
+.blog-content > :first-child {
+  margin-top: 0;
+}
+
+.blog-content h1,
+.blog-content h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 3.5rem 0 1.25rem;
+}
+
+.blog-content h3,
 .blog-content h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 1.5rem 0 0.5rem;
-  color: var(--foreground);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  margin: 3rem 0 1rem;
 }
 
 .blog-content p {
-  color: color-mix(in srgb, var(--foreground) 82%, transparent);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.375rem;
+}
+
+.blog-content strong {
+  font-weight: 800;
 }
 
 .blog-content a {
-  color: var(--foreground);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent);
-  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.15s;
+  text-underline-offset: 4px;
 }
 
 .blog-content a:hover {
-  text-decoration-color: var(--foreground);
+  text-decoration-thickness: 2px;
 }
 
 .blog-content ul,
 .blog-content ol {
   margin-bottom: 1.5rem;
-  padding-left: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+  padding-left: 1.375rem;
 }
 
 .blog-content ul {
-  list-style: none;
-}
-
-.blog-content ul li {
-  position: relative;
-  padding-left: 1rem;
-}
-
-.blog-content ul li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  list-style: disc;
 }
 
 .blog-content ol {
   list-style: decimal;
-  padding-left: 1.5rem;
 }
 
-.blog-content ol li::marker {
-  color: color-mix(in srgb, var(--foreground) 40%, transparent);
-  font-weight: 600;
-  font-size: 0.875rem;
+.blog-content li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
 }
 
+.blog-content li::marker {
+  color: var(--muted);
+}
+
+/* A quote is set like a small heading, the way the brand sets a single thought. */
 .blog-content blockquote {
-  border-left: 3px solid var(--foreground);
-  padding: 0.75rem 1.25rem;
-  margin: 2rem 0;
-  font-style: italic;
-  color: color-mix(in srgb, var(--foreground) 70%, transparent);
-  background: transparent;
+  margin: 2.5rem 0;
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
-.blog-content blockquote p:last-child {
+.blog-content blockquote p {
   margin-bottom: 0;
 }
 
 .blog-content code {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  padding: 0.15rem 0.4rem;
+  background: var(--tile);
+  padding: 0.12rem 0.38rem;
   border-radius: 5px;
-  font-size: 0.84em;
-  font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--foreground);
-  font-weight: 500;
+  font-size: 0.86em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.blog-content pre,
-.blog-content .ql-syntax {
-  background: var(--surface-soft);
+.blog-content pre {
+  background: var(--tile) !important;
   padding: 1.25rem 1.375rem;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  border-radius: 10px;
   overflow-x: auto;
-  margin: 1.75rem 0;
-  font-size: 0.875rem;
-  font-family: 'GeistMono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  white-space: pre;
-  line-height: 1.65;
+  margin: 2rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.blog-content pre code,
-.blog-content .ql-syntax code {
+.blog-content pre code {
   background: none;
-  border: none;
   padding: 0;
-  color: inherit;
   font-size: inherit;
-  font-weight: inherit;
 }
 
 /* Shiki dual-theme tokens */
@@ -164,51 +124,33 @@
 .blog-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
-  margin: 2rem 0;
-  border: 1px solid var(--border);
-}
-
-.blog-content strong {
-  font-weight: 700;
-  color: var(--foreground);
-}
-
-.blog-content em {
-  font-style: italic;
-}
-
-.blog-content hr {
-  border: none;
-  border-top: 1px solid var(--border);
+  border-radius: 20px;
   margin: 2.5rem 0;
 }
 
-/* Table styles */
+.blog-content hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 3rem 0;
+}
+
 .blog-content table {
+  display: block;
+  overflow-x: auto;
   width: 100%;
   border-collapse: collapse;
-  margin: 1.75rem 0;
-  font-size: 0.9375rem;
+  margin: 2rem 0;
+  font-size: 1rem;
+}
+
+.blog-content th,
+.blog-content td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .blog-content th {
-  text-align: left;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: color-mix(in srgb, var(--foreground) 55%, transparent);
-  padding: 0.625rem 0.875rem;
-  border-bottom: 2px solid var(--border);
-}
-
-.blog-content td {
-  padding: 0.625rem 0.875rem;
-  border-bottom: 1px solid var(--border);
-  color: color-mix(in srgb, var(--foreground) 82%, transparent);
-}
-
-.blog-content tr:last-child td {
-  border-bottom: none;
+  font-weight: 800;
 }

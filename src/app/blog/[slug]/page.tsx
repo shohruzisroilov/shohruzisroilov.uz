@@ -75,7 +75,9 @@ export default async function BlogPostPage({
   const post = getPostBySlug(slug);
   const allPosts = getPosts();
 
-  if (!post) notFound();
+  const meta = allPosts.find((p) => p.slug === slug);
+
+  if (!post || !meta) notFound();
 
   const contentHtml = await highlightCodeBlocks(
     marked.parse(post.content) as string,
@@ -124,21 +126,19 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <PostProgress />
-      <article className="animate-fade-in py-16 md:py-20">
-        <div className="container-blog">
-          <PostHeader title={post.title} date={post.date} />
-
-          {/* Divider */}
-          <div className="h-px bg-border mb-12" />
-
+      <article>
+        <PostHeader post={meta} />
+        <div className="wrap pb-[clamp(4.5rem,9vw,9rem)] pt-10 md:pt-16">
           {/* Content */}
           <div
-            className="blog-content max-w-none"
+            className="blog-content"
             dangerouslySetInnerHTML={{ __html: contentHtml }}
           />
 
           {/* Footer Navigation */}
-          <PostFooter slug={slug} allPosts={allPosts} />
+          <div className="lg:ml-[calc((100%-3rem)*5/12+3rem)] lg:max-w-[42rem]">
+            <PostFooter slug={slug} posts={allPosts} />
+          </div>
         </div>
       </article>
     </>

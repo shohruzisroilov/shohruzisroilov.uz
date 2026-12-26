@@ -29,6 +29,8 @@ function parsePost(key: string): Post & { published: boolean } {
     date,
     updated: data.updated ? new Date(data.updated).toISOString() : date,
     published: data.published !== false,
+    // Uzbek words are long, so 160 a minute reads closer to real time than the usual 200.
+    minutes: Math.max(1, Math.round(content.split(/\s+/).length / 160)),
     content,
   };
 }
@@ -42,7 +44,7 @@ const posts: Post[] = files
 
 /** Published posts without their body, for lists and navigation. */
 export function getPosts(): PostMeta[] {
-  return posts.map(({ slug, title, date, updated }) => ({ slug, title, date, updated }));
+  return posts.map(({ slug, title, date, updated, minutes }) => ({ slug, title, date, updated, minutes }));
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

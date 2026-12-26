@@ -2,222 +2,145 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Menu, X } from "lucide-react";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
-import { useLanguage } from "@/components/layout/language-provider";
+import { useTheme } from "next-themes";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useLanguage } from "@/components/layout/language-provider";
+import { Icon } from "@/components/ui/icon";
+import { NAME, SOCIALS } from "@/lib/profile";
+import { cn } from "@/lib/utils";
+
+const iconButton =
+  "inline-flex h-11 w-11 items-center justify-center transition-colors hover:text-accent";
+
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useLanguage();
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className={iconButton}
+      aria-label={t.nav.theme}
+    >
+      <Icon name="theme" className="h-[22px] w-[22px]" />
+    </button>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
-  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => setMounted(true), []);
-
+  useEffect(() => setIsOpen(false), [pathname]);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
-  const navItems = [
+  const items = [
     { path: "/blog", label: t.nav.blog },
-    { path: "/links", label: t.nav.links },
+    { path: "/projects", label: t.nav.project },
+    { path: "/about", label: t.nav.about },
   ];
+  const isActive = (path: string) => pathname === path || pathname?.startsWith(`${path}/`);
 
   return (
-    <>
-      <header
-        className={cn(
-          "sticky top-0 z-50 w-full transition-all duration-300",
-          scrolled
-            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-sm shadow-black/[0.04]"
-            : "bg-background/60 backdrop-blur-md border-b border-transparent"
-        )}
+    <header className="sticky top-0 z-50 bg-bg">
+      <a
+        href="#main"
+        className="button absolute left-4 top-2 z-10 -translate-y-24 focus:translate-y-0"
       >
-        <nav className="container-portfolio flex items-center justify-between h-[60px]">
-          {/* Brand */}
-          <Link
-            href="/"
-            className="group font-geist text-[17px] tracking-tight hover:opacity-90 transition-opacity"
-          >
-            <span className="font-medium text-muted-foreground group-hover:text-muted-foreground transition-colors">
-              {t.nav.brandName}
-            </span>{" "}
-            <span className="font-bold text-foreground">{t.nav.brandSub}</span>
-          </Link>
+        {t.nav.skip}
+      </a>
+      <nav className="wrap flex h-[72px] items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="title whitespace-nowrap py-3 text-[clamp(1.0625rem,5vw,1.375rem)]"
+        >
+          {NAME}
+        </Link>
 
-          {/* Desktop nav */}
-          <div className="flex items-center gap-2 md:gap-4">
-            <ul className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => {
-                const isActive =
-                  pathname === item.path || pathname?.startsWith(`${item.path}/`);
-                return (
-                  <li key={item.path}>
-                    <Link
-                      href={item.path}
-                      className={cn(
-                        "relative px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200",
-                        isActive
-                          ? "text-foreground bg-surface-soft"
-                          : "text-muted-foreground hover:text-foreground hover:bg-surface-soft/60"
-                      )}
-                    >
-                      {item.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="nav-pill"
-                          className="absolute inset-0 rounded-lg bg-surface-soft -z-10"
-                          initial={false}
-                          transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-                        />
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="flex items-center gap-1.5">
-              {/* Language switcher */}
-              <LanguageSwitcher variant="desktop" />
-
-              {/* Theme toggle */}
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="inline-flex h-9 w-9 items-center justify-center cursor-pointer rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200 active:scale-95"
-                aria-label={t.nav.toggleTheme}
-              >
-                {mounted ? (
-                  theme === "dark" ? (
-                    <Sun size={16} strokeWidth={2} />
-                  ) : (
-                    <Moon size={16} strokeWidth={2} />
-                  )
-                ) : (
-                  <span className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="inline-flex h-9 w-9 items-center justify-center cursor-pointer md:hidden rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
-                aria-label={isOpen ? t.nav.menuClose : t.nav.menuOpen}
-                aria-expanded={isOpen}
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  {isOpen ? (
-                    <motion.span
-                      key="close"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <X size={16} strokeWidth={2} />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="menu"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <Menu size={16} strokeWidth={2} />
-                    </motion.span>
+        <div className="-mr-2.5 flex items-center lg:gap-3">
+          <ul className="mr-3 hidden items-center gap-1 lg:flex">
+            {items.map((item) => (
+              <li key={item.path}>
+                <Link
+                  href={item.path}
+                  aria-current={isActive(item.path) ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-[44px] items-center px-3.5 transition-colors hover:text-accent",
+                    isActive(item.path) && "font-extrabold",
                   )}
-                </AnimatePresence>
-              </button>
-            </div>
-          </div>
-        </nav>
-      </header>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setIsOpen(false)}
-            className="md:hidden fixed inset-0 top-[60px] bg-background/98 backdrop-blur-2xl z-[60] overflow-y-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.2, delay: 0.05 }}
-              onClick={(e) => e.stopPropagation()}
-              className="container-portfolio py-10 flex flex-col items-center gap-6 text-center"
-            >
-              {navItems.map((item, index) => (
-                <motion.div
-                  key={item.path}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + index * 0.06 }}
                 >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden sm:block">
+            <LanguageSwitcher />
+          </div>
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className={cn(iconButton, "lg:hidden")}
+            aria-label={isOpen ? t.nav.menuClose : t.nav.menuOpen}
+            aria-expanded={isOpen}
+          >
+            <Icon name={isOpen ? "close" : "menu"} className="h-[26px] w-[26px]" />
+          </button>
+        </div>
+      </nav>
+
+      {isOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-bg lg:hidden">
+          <div className="wrap flex min-h-full flex-col justify-between gap-10 pb-8 pt-4">
+            <ul className="border-t border-line">
+              {items.map((item) => (
+                <li key={item.path} className="border-b border-line">
                   <Link
                     href={item.path}
                     onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "text-4xl font-bold tracking-tight transition-colors",
-                      pathname === item.path
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className="title block py-5 text-[clamp(2.25rem,11vw,4rem)]"
                   >
                     {item.label}
                   </Link>
-                </motion.div>
+                </li>
               ))}
-
-              {/* Mobile Language Switcher */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="mt-2"
-              >
-                <LanguageSwitcher variant="mobile" />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.25 }}
-                className="mt-4 pt-6 border-t border-border w-full flex justify-center gap-1"
-              >
+            </ul>
+            <div>
+              <div className="-ml-1.5 mb-3 sm:hidden">
+                <LanguageSwitcher />
+              </div>
+              <ul className="-mx-2 flex flex-wrap">
                 {SOCIALS.map((s) => (
-                  <Link
-                    key={s.key}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    onClick={() => setIsOpen(false)}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
-                  >
-                    <BrandIcon path={LOGO[s.key]} size={20} />
-                  </Link>
+                  <li key={s.key}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center px-2 text-accent"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
                 ))}
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

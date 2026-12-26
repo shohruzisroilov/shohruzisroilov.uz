@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Shohruz Isroilov",
     short_name: "Shohruz",
     description:
-      "Shohruz Isroilov — Founder at AsosSoft.uz.",
+      "Shohruz Isroilovning shaxsiy sayti va blogi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#000000",
+    background_color: "#eaf0ff",
+    theme_color: "#eaf0ff",
     icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
   };
 }

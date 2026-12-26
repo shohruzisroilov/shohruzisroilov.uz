@@ -3,6 +3,8 @@ export interface PostMeta {
   title: string;
   date: string;
   updated: string;
+  /** Reading time in minutes. */
+  minutes: number;
 }
 
 export interface Post extends PostMeta {

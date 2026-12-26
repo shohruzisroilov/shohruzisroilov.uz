@@ -1,45 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Onest } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
 import { BASE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
-import { SOCIALS } from "@/components/ui/brand-icons";
+import { SAME_AS } from "@/lib/profile";
 
-const inter = {
-  variable: "font-sans",
-};
-
-const geist = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist",
+// The only typeface of the brand: 800 for headings, 400 for text. Covers Uzbek in
+// Latin and Cyrillic (ў қ ғ ҳ). Only the Latin file is preloaded.
+const onest = Onest({
+  subsets: ["latin"],
+  weight: ["400", "800"],
+  variable: "--font-onest",
+  display: "swap",
 });
 
 const GTM_ID = "GTM-P26TF8PK";
 
 const SITE_NAME = "Shohruz Isroilov";
+const TITLE = "Shohruz Isroilov — SEO mutaxassisi";
 const DESCRIPTION =
-  "Shohruz Isroilovning shaxsiy sayti va blogi. AsosSoft.uz asoschisi. Maqolalar, qaydlar va barcha rasmiy ijtimoiy tarmoq havolalari shu yerda.";
+  "Shohruz Isroilovning shaxsiy sayti. SEO mutaxassisi, KirilLotin.uz muallifi. SEO, sun’iy intellekt va shaxsiy rivojlanish haqida yozadi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    default: TITLE,
     template: "%s · Shohruz Isroilov",
   },
   description: DESCRIPTION,
   keywords: [
     "Shohruz Isroilov",
-    "AsosSoft",
-    "AsosSoft.uz",
-    "Founder",
-    "Software Engineer",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
+    "Шоҳруз Исроилов",
+    "SEO mutaxassisi",
+    "SEO O'zbekiston",
+    "texnik SEO",
+    "kirillotin.uz",
   ],
   authors: [{ name: "Shohruz Isroilov", url: BASE_URL }],
   creator: "Shohruz Isroilov",
@@ -48,7 +46,7 @@ export const metadata: Metadata = {
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
-    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    title: TITLE,
     description: DESCRIPTION,
     url: BASE_URL,
     siteName: SITE_NAME,
@@ -57,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    title: TITLE,
     description: DESCRIPTION,
     creator: "@shohruzdev",
   },
@@ -89,10 +87,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#eaf0ff",
 };
 
 // Site-wide structured data (Person + WebSite) for rich results
@@ -104,9 +99,17 @@ const jsonLd = {
       "@id": `${BASE_URL}/#person`,
       name: "Shohruz Isroilov",
       url: BASE_URL,
-      jobTitle: "Founder at AsosSoft.uz",
-      image: `${BASE_URL}/images/shohruz.jpg`,
-      sameAs: SOCIALS.map((s) => s.href),
+      alternateName: ["Шоҳруз Исроилов", "Шохруз Исроилов"],
+      jobTitle: "SEO mutaxassisi",
+      description: DESCRIPTION,
+      knowsAbout: ["SEO", "Texnik SEO", "Strukturali ma’lumotlar", "Sun’iy intellekt", "Next.js"],
+      knowsLanguage: ["uz", "en", "ru"],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Toshkent axborot texnologiyalari universiteti",
+      },
+      image: `${BASE_URL}/images/shohruz-isroilov.jpg`,
+      sameAs: SAME_AS,
     },
     {
       "@type": "WebSite",
@@ -132,8 +135,7 @@ export default function RootLayout({
     <html lang="uz" suppressHydrationWarning>
       <body
         className={cn(
-          inter.variable,
-          geist.variable,
+          onest.variable,
           "min-h-screen font-sans"
         )}
       >

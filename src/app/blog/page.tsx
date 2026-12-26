@@ -9,7 +9,7 @@ const description =
 export const metadata: Metadata = {
   title: "Blog",
   description,
-  keywords: ["blog", "Shohruz Isroilov", "AsosSoft", "Frontend", "JavaScript", "TypeScript", "React", "Next.js"],
+  keywords: ["blog", "Shohruz Isroilov", "SEO", "AI", "shaxsiy rivojlanish"],
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog · Shohruz Isroilov",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     siteName: "Shohruz Isroilov",
     locale: "uz_UZ",
     type: "website",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog · Shohruz Isroilov",
     description,
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.jpg"],
   },
 };
 
