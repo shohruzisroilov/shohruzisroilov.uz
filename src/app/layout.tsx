@@ -1,45 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Onest } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { cn } from "@/lib/utils";
-import { BASE_URL } from "@/lib/site";
+import { BASE_URL, JOB_TITLE, TAGLINE } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SOCIALS } from "@/components/ui/brand-icons";
+import { LANGUAGE_SCRIPT } from "@/lib/i18n/detect";
+import { translations } from "@/lib/i18n/translations";
 
-const inter = {
-  variable: "font-sans",
-};
-
-const geist = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist",
+// The brand typeface. Covers Uzbek in Latin and Cyrillic; only the Latin file is preloaded.
+const onest = Onest({
+  subsets: ["latin"],
+  weight: ["400", "800"],
+  variable: "--font-onest",
+  display: "swap",
 });
 
 const GTM_ID = "GTM-P26TF8PK";
 
 const SITE_NAME = "Shohruz Isroilov";
 const DESCRIPTION =
-  "Shohruz Isroilovning shaxsiy sayti va blogi. AsosSoft.uz asoschisi. Maqolalar, qaydlar va barcha rasmiy ijtimoiy tarmoq havolalari shu yerda.";
+  "Biznesingizga IT va marketing: sayt, AI bilan avtomatlashtirish, SEO va AI qidiruv. Koddan marketinggacha hamma ishni o'zim qilaman.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    default: `${SITE_NAME} · ${TAGLINE}`,
     template: "%s · Shohruz Isroilov",
   },
   description: DESCRIPTION,
   keywords: [
     "Shohruz Isroilov",
-    "AsosSoft",
-    "AsosSoft.uz",
-    "Founder",
-    "Software Engineer",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
+    "IT va marketing",
+    "IT xizmatlari",
+    "SEO mutaxassisi",
+    "SEO marketing",
+    "AI qidiruv",
+    "sayt yaratish",
+    "AI avtomatlashtirish",
   ],
   authors: [{ name: "Shohruz Isroilov", url: BASE_URL }],
   creator: "Shohruz Isroilov",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
-    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    title: `${SITE_NAME} · ${TAGLINE}`,
     description: DESCRIPTION,
     url: BASE_URL,
     siteName: SITE_NAME,
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shohruz Isroilov — Founder at AsosSoft.uz",
+    title: `${SITE_NAME} · ${TAGLINE}`,
     description: DESCRIPTION,
     creator: "@shohruzdev",
   },
@@ -90,12 +90,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#EAF0FF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1530" },
   ],
 };
 
-// Site-wide structured data (Person + WebSite) for rich results
+// Site-wide structured data (Person, WebSite and the services offered) for rich results
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -104,8 +104,8 @@ const jsonLd = {
       "@id": `${BASE_URL}/#person`,
       name: "Shohruz Isroilov",
       url: BASE_URL,
-      jobTitle: "Founder at AsosSoft.uz",
-      image: `${BASE_URL}/images/shohruz.jpg`,
+      jobTitle: JOB_TITLE,
+      image: `${BASE_URL}/images/shohruz-isroilov.jpg`,
       sameAs: SOCIALS.map((s) => s.href),
     },
     {
@@ -117,6 +117,15 @@ const jsonLd = {
       inLanguage: "uz",
       publisher: { "@id": `${BASE_URL}/#person` },
     },
+    ...translations.uz.services.groups.flatMap((group) =>
+      group.items.map((item) => ({
+        "@type": "Service",
+        name: item.title,
+        description: item.text,
+        category: group.title,
+        provider: { "@id": `${BASE_URL}/#person` },
+      }))
+    ),
   ],
 };
 
@@ -130,10 +139,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uz" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANGUAGE_SCRIPT }} />
+      </head>
       <body
         className={cn(
-          inter.variable,
-          geist.variable,
+          onest.variable,
           "min-h-screen font-sans"
         )}
       >
@@ -143,8 +154,8 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <LanguageProvider>

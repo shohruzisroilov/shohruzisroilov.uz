@@ -4,12 +4,12 @@ import BlogClient from "./blog-client";
 import type { Metadata } from "next";
 
 const description =
-  "Shohruz Isroilov blogi: maqolalar va qaydlar. Barcha yozuvlar yil va oylar bo'yicha tartiblangan, eng yangilari yuqorida.";
+  "Shohruz Isroilov blogi. Hamma maqolalarim shu yerda, eng yangilari yuqorida.";
 
 export const metadata: Metadata = {
   title: "Blog",
   description,
-  keywords: ["blog", "Shohruz Isroilov", "AsosSoft", "Frontend", "JavaScript", "TypeScript", "React", "Next.js"],
+  keywords: ["blog", "Shohruz Isroilov", "SEO", "AI"],
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog · Shohruz Isroilov",

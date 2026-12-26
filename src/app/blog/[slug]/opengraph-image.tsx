@@ -1,13 +1,19 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/posts";
 
-export const alt = "Shohruz Isroilov — Blog";
+export const alt = "Shohruz Isroilov blogi";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image({ params }: { params: { slug: string } }) {
+  const [regular, bold] = await Promise.all([
+    readFile(join(process.cwd(), "src/assets/og/onest-400.ttf")),
+    readFile(join(process.cwd(), "src/assets/og/onest-800.ttf")),
+  ]);
   const post = getPostBySlug(params.slug);
-  const title = post?.title ?? "Shohruz's blog";
+  const title = post?.title ?? "Shohruz blogi";
 
   return new ImageResponse(
     (
@@ -15,12 +21,12 @@ export default async function Image({ params }: { params: { slug: string } }) {
         style={{
           width: "100%",
           height: "100%",
-          background: "#000000",
+          background: "#0B1530",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          fontFamily: "sans-serif",
+          fontFamily: "Onest",
         }}
       >
         {/* Brand */}
@@ -29,12 +35,12 @@ export default async function Image({ params }: { params: { slug: string } }) {
             style={{
               width: 44,
               height: 44,
-              background: "#ffffff",
+              background: "#EAF0FF",
               borderRadius: 10,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#000000",
+              color: "#0B1530",
               fontSize: 26,
               fontWeight: 800,
             }}
@@ -43,14 +49,14 @@ export default async function Image({ params }: { params: { slug: string } }) {
           </div>
           <div
             style={{
-              color: "rgba(255,255,255,0.7)",
+              color: "#6E8BFF",
               fontSize: 22,
-              fontWeight: 600,
+              fontWeight: 800,
               letterSpacing: 2,
               textTransform: "uppercase",
             }}
           >
-            Shohruz&apos;s blog
+            Shohruz blogi
           </div>
         </div>
 
@@ -58,7 +64,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
         <div
           style={{
             display: "flex",
-            color: "#ffffff",
+            color: "#EAF0FF",
             fontSize: title.length > 70 ? 56 : 72,
             fontWeight: 800,
             lineHeight: 1.1,
@@ -75,15 +81,21 @@ export default async function Image({ params }: { params: { slug: string } }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            color: "rgba(255,255,255,0.55)",
+            color: "#A9B6D6",
             fontSize: 24,
           }}
         >
           <span>shohruzisroilov.uz</span>
-          <span>Founder at AsosSoft.uz</span>
+          <span>SEO marketing mutaxassisi</span>
         </div>
       </div>
     ),
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: "Onest", data: regular, weight: 400 },
+        { name: "Onest", data: bold, weight: 800 },
+      ],
+    },
   );
 }

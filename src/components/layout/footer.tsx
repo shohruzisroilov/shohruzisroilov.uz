@@ -3,104 +3,67 @@
 import Link from "next/link";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
+import { CONTACT_URL } from "@/lib/site";
 
+const FOOTER_LINK =
+  "inline-block py-1.5 underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-white";
+
+/** The brand's blue card: the way to get in touch, then every link of the site. */
 export function Footer() {
   const year = new Date().getFullYear();
   const { t } = useLanguage();
 
-  return (
-    <footer className="border-t border-border">
-      <div className="container-portfolio py-10 md:py-12">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
-          {/* Brand */}
-          <div className="max-w-xs">
-            <Link
-              href="/"
-              className="font-geist text-[17px] tracking-tight hover:opacity-80 transition-opacity"
-            >
-              <span className="font-medium text-muted-foreground">{t.nav.brandName}</span>{" "}
-              <span className="font-bold text-foreground">{t.nav.brandSub}</span>
-            </Link>
+  const pages = [
+    { href: "/", label: t.footer.home },
+    { href: "/#services", label: t.nav.services },
+    { href: "/projects", label: t.footer.projects },
+    { href: "/blog", label: t.footer.blog },
+  ];
 
-            {/* Social icons */}
-            <div className="flex items-center gap-1 mt-4 -ml-1.5">
-              {SOCIALS.map((s) => (
-                <Link
-                  key={s.key}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-soft transition-all duration-200"
-                >
-                  <BrandIcon path={LOGO[s.key]} size={16} />
-                </Link>
-              ))}
+  return (
+    <footer className="on-blue bg-brand-blue text-white">
+      <div className="container-site pb-8 pt-16 md:pt-24">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
+            <h2 className="text-title">{t.contact.title}</h2>
+            <p className="mt-5 max-w-[30rem] text-lead">{t.contact.text}</p>
+            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8">
+              <BrandIcon path={LOGO.telegram} size={18} />
+              {t.hero.contact}
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 lg:col-span-4 lg:col-start-9">
+            <nav aria-label={t.footer.explore}>
+              <h3 className="mb-2">{t.footer.explore}</h3>
+              <ul>
+                {pages.map((page) => (
+                  <li key={page.href}>
+                    <Link href={page.href} className={FOOTER_LINK}>
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div>
+              <h3 className="mb-2">{t.footer.contact}</h3>
+              <ul>
+                {SOCIALS.map((s) => (
+                  <li key={s.key}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={FOOTER_LINK}>
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-
-          {/* Nav links */}
-          <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
-            <nav className="flex flex-col gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                {t.footer.explore}
-              </span>
-              <Link
-                href="/"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.home}
-              </Link>
-              <Link
-                href="/blog"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.blog}
-              </Link>
-              <Link
-                href="/links"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                {t.footer.links}
-              </Link>
-            </nav>
-
-            <nav className="flex flex-col gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">
-                {t.footer.contact}
-              </span>
-              <a
-                href="https://t.me/shohruzisroilov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                Telegram
-              </a>
-              <a
-                href="https://www.instagram.com/shohruz_usmonovich/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.youtube.com/@Shohruz_Isroilov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
-              >
-                YouTube
-              </a>
-            </nav>
-          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-border flex items-center justify-center text-xs text-muted-foreground/60">
-          <span>© {year} {t.links.title}. {t.footer.rightsReserved}</span>
-        </div>
+        <p className="mt-16 border-t border-white/25 pt-6 text-sm md:mt-24">
+          © {year} {t.hero.name}. {t.footer.rightsReserved}
+        </p>
       </div>
     </footer>
   );

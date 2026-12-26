@@ -8,24 +8,22 @@ const nextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    // The article share image reads these font files at request time.
+    outputFileTracingIncludes: { "/blog/**": ["./src/assets/og/*.ttf"] },
+  },
   // Bundle blog posts (src/content/blog/*.md) as plain strings.
   webpack(config) {
     config.module.rules.push({ test: /\.md$/, type: "asset/source" });
     return config;
   },
   async redirects() {
-    return [
-      {
-        source: "/bio",
-        destination: "/links",
-        permanent: true,
-      },
-      {
-        source: "/link",
-        destination: "/links",
-        permanent: true,
-      },
-    ];
+    // The links page was removed; old addresses may still be shared in profiles.
+    return ["/links", "/link", "/bio"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    }));
   },
 };
 

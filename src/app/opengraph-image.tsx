@@ -11,42 +11,51 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function Image() {
+  const [regular, bold] = await Promise.all([
+    fetch(new URL("../assets/og/onest-400.ttf", import.meta.url)).then((r) => r.arrayBuffer()),
+    fetch(new URL("../assets/og/onest-800.ttf", import.meta.url)).then((r) => r.arrayBuffer()),
+  ]);
+
   return new ImageResponse(
     (
       <div
         style={{
-          background: "#000000",
+          background: "#0B1530",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "sans-serif",
+          fontFamily: "Onest",
         }}
       >
         <div
           style={{
-            fontSize: 60,
-            fontWeight: "bold",
-            color: "#FFFFFF",
+            fontSize: 84,
+            fontWeight: 800,
+            color: "#EAF0FF",
             marginBottom: 20,
           }}
         >
-          Shohruz&apos;s blog
+          Shohruz Isroilov
         </div >
         <div
           style={{
-            fontSize: 24,
-            color: "rgba(255, 255, 255, 0.6)",
+            fontSize: 34,
+            color: "#A9B6D6",
           }}
         >
-          Notes from my learning journey
+          Biznes uchun IT va marketing
         </div>
       </div>
     ),
     {
       ...size,
+      fonts: [
+        { name: "Onest", data: regular, weight: 400 },
+        { name: "Onest", data: bold, weight: 800 },
+      ],
     }
   );
 }

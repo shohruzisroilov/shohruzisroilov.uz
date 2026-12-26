@@ -124,12 +124,9 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <PostProgress />
-      <article className="animate-fade-in py-16 md:py-20">
-        <div className="container-blog">
+      <article className="pb-20 pt-8 md:pb-32 md:pt-12">
+        <div className="mx-auto max-w-blog px-5 sm:px-8">
           <PostHeader title={post.title} date={post.date} />
-
-          {/* Divider */}
-          <div className="h-px bg-border mb-12" />
 
           {/* Content */}
           <div

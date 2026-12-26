@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 import { Language, translations, formatDate } from "@/lib/i18n/translations";
+import { DEFAULT_LANGUAGE, LANG_STORAGE_KEY } from "@/lib/i18n/detect";
 
 interface LanguageContextType {
   language: Language;
@@ -12,27 +13,34 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_KEY = "portfolio_lang";
+// useLayoutEffect warns during server rendering, where it never runs anyway.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+const isLanguage = (value: string): value is Language => value in translations;
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("uz");
+  const [language, setLanguageState] = useState<Language>(DEFAULT_LANGUAGE);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-    if (saved && (saved === "uz" || saved === "ru" || saved === "en")) {
-      setLanguageState(saved);
-      document.documentElement.lang = saved;
-    } else {
-      setLanguageState("uz");
-      document.documentElement.lang = "uz";
-    }
+  // LANGUAGE_SCRIPT has already put the visitor's language on <html>.
+  useBrowserLayoutEffect(() => {
+    const { lang } = document.documentElement;
+    if (isLanguage(lang)) setLanguageState(lang);
   }, []);
+
+  // Runs after the text above has been switched, still before the browser paints it.
+  useBrowserLayoutEffect(() => {
+    if (document.documentElement.lang === language) {
+      document.documentElement.removeAttribute("data-lang-pending");
+    }
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEY, lang);
-      document.documentElement.lang = lang;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Storage can be blocked; the choice then lasts until the page is reloaded.
     }
   };
 
