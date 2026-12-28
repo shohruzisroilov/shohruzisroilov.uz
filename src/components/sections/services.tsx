@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { ServiceGroups } from "@/components/sections/service-groups";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LocaleLink } from "@/components/ui/locale-link";
 
 export function Services() {
   const { t } = useLanguage();
@@ -12,9 +12,9 @@ export function Services() {
       <div className="container-site">
         <h2 className="mb-8 text-lead text-muted-foreground">{t.services.listTitle}</h2>
         <ServiceGroups />
-        <Link href="/services" className="link mt-8 inline-block py-2">
+        <LocaleLink href="/services" className="link mt-8 inline-block py-2">
           {t.services.more}
-        </Link>
+        </LocaleLink>
       </div>
     </section>
   );

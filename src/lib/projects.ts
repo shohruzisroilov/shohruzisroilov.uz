@@ -1,4 +1,4 @@
-import type { Language } from "@/lib/i18n/translations";
+import type { Language } from "@/lib/i18n/config";
 
 export interface ProjectEntry {
   name: string;

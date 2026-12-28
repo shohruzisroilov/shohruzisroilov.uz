@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LocaleLink } from "@/components/ui/locale-link";
 
 export default function NotFound() {
   const { t } = useLanguage();
@@ -12,12 +12,12 @@ export default function NotFound() {
       <h1 className="mt-4 text-heading">{t.notFound.title}</h1>
       <p className="mt-3 text-lead text-muted-foreground">{t.notFound.subtitle}</p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link href="/" className="btn btn-primary">
+        <LocaleLink href="/" className="btn btn-primary">
           {t.notFound.backHome}
-        </Link>
-        <Link href="/blog" className="btn btn-secondary">
+        </LocaleLink>
+        <LocaleLink href="/blog" className="btn btn-secondary">
           {t.hero.readBlog}
-        </Link>
+        </LocaleLink>
       </div>
     </div>
   );

@@ -1,59 +1,38 @@
-# Shohruz Dev | Personal Portfolio v2
+# shohruzisroilov.uz
 
-A modern, minimalist, and high-performance personal developer portfolio and blog platform. Built with a focus on typography, clean code, and premium user experience.
+Personal site of Shohruz Isroilov: IT and marketing services for business, projects, and a blog. Live at [www.shohruzisroilov.uz](https://www.shohruzisroilov.uz).
 
-## 🚀 Features
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS. Hosted on Vercel; every push to `main` goes live.
 
-- **Next.js 14 App Router**: Utilizing the latest features for optimal performance and developer experience.
-- **Minimalist Design**: A clean, typography-focused aesthetic that puts content first.
-- **File-based Blog**: Every post is a Markdown file in `src/content/blog`. No database, no environment variables.
-- **Filterable Portfolio**: Showcase of projects with category filtering and detailed views.
-- **Experience Timeline**: Professional journey and education presented in a clean, interactive timeline.
-- **AI Integration**: Specialized section highlighting expertise in AI, Prompt Engineering, and modern AI tools.
-- **Dark/Light Mode**: Seamless theme switching with system preference detection.
-- **SEO Optimized**: Meta tags, OpenGraph images, sitemaps, and robots.txt pre-configured.
-- **Responsive Layout**: Fully optimized for mobile, tablet, and desktop viewports.
-
-## 🛠️ Tech Stack
-
-- **Framework**: [Next.js 14](https://nextjs.org/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Theming**: [next-themes](https://github.com/pacocoursey/next-themes)
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics)
-
-## 🏁 Getting Started
-
-First, clone the repository:
-
-```bash
-git clone https://github.com/shokhruzisroilov/my_portfoliov_v2.git
-cd my_portfoliov_v2
-```
-
-Install dependencies:
+## Commands
 
 ```bash
 npm install
-# or
-yarn install
+npm run dev       # http://localhost:3000
+npm run check     # types, lint, build and known vulnerabilities; run before pushing
+npm run indexnow  # after a deploy: tells Bing and Yandex about the pages
 ```
 
-Run the development server:
+## Where things are
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+| What | Where |
+| --- | --- |
+| Texts in Uzbek, Russian and English | `src/lib/i18n/translations.ts` |
+| Client and company projects | `src/lib/projects.ts` |
+| Contact link and base address | `src/lib/site.ts` |
+| Social links | `src/components/ui/brand-icons.tsx` |
+| Pages | `src/app/[lang]` |
+| Blog posts | `src/content/blog` |
+| Structured data for search engines | `src/lib/json-ld.ts` |
+| Security headers and old-address redirects | `next.config.mjs` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Languages
 
-## ✍️ Adding a Post
+Uzbek pages have no prefix (`/about`), the others live under `/ru` and `/en`. An address without a prefix opens in the language the visitor picked before, or else in the one for their country. Search engines and link previews are never redirected. The rules are in `src/middleware.ts`.
 
-Create `src/content/blog/<slug>.md` — the file name becomes the URL (`/blog/<slug>`):
+## Adding a post
+
+Create `src/content/blog/<slug>.md`; the file name becomes the address, `/blog/<slug>`:
 
 ```md
 ---
@@ -63,19 +42,11 @@ updated: 2026-12-26 # optional
 published: false # optional, hides a draft
 ---
 
-Post body in Markdown.
+Post body in Markdown. Start its headings at ##.
 ```
 
-Images go in `public/images` and are referenced as `![alt](/images/name.jpg)`. Commit and push to publish. Once the deploy is live, run `npm run indexnow` to notify Bing and Yandex.
+Images go in `public/images` and are written as `![what is in the picture](/images/name.jpg)`.
 
-## 📦 Deployment
+## Statistics
 
-The easiest way to deploy this project is via the [Vercel Platform](https://vercel.com/new).
-
-1. Push your code to a GitHub repository.
-2. Import the project into Vercel.
-3. Vercel will automatically detect Next.js and deploy your site.
-
-## 📝 License
-
-This project is open-source and available under the [MIT License](LICENSE).
+Google Tag Manager and Vercel Analytics. Every "write on Telegram" link sends a `contact_click` event to the data layer with `contact_place`, `contact_service` and `contact_language`.

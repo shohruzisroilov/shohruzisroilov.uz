@@ -1,18 +1,13 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { OG_SIZE, ogFonts } from "@/lib/og";
 import { getPostBySlug } from "@/lib/posts";
 
 export const alt = "Shohruz Isroilov blogi";
-export const size = { width: 1200, height: 630 };
+export const size = OG_SIZE;
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: { slug: string } }) {
-  const [regular, bold] = await Promise.all([
-    readFile(join(process.cwd(), "src/assets/og/onest-400.ttf")),
-    readFile(join(process.cwd(), "src/assets/og/onest-800.ttf")),
-  ]);
-  const post = getPostBySlug(params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const post = getPostBySlug((await params).slug);
   const title = post?.title ?? "Shohruz blogi";
 
   return new ImageResponse(
@@ -92,10 +87,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
     ),
     {
       ...size,
-      fonts: [
-        { name: "Onest", data: regular, weight: 400 },
-        { name: "Onest", data: bold, weight: 800 },
-      ],
+      fonts: await ogFonts(),
     },
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Faq } from "@/components/sections/faq";
 import { HowIWork } from "@/components/sections/how-i-work";
 import { ServiceGroups } from "@/components/sections/service-groups";
 import { useLanguage } from "@/components/layout/language-provider";
@@ -19,6 +20,7 @@ export function ServicesView() {
       <div className="bg-surface-soft">
         <HowIWork />
       </div>
+      <Faq />
     </>
   );
 }

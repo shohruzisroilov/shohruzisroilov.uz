@@ -4,6 +4,11 @@ import { PostProgress } from "@/components/ui/post-progress";
 import type { Metadata } from "next";
 import { marked } from "marked";
 import { highlightCodeBlocks } from "@/lib/highlight";
+import { JsonLd } from "@/components/ui/json-ld";
+import { isLanguage, type Language } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/translations";
+import { PERSON, breadcrumbs } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/metadata";
 import { BASE_URL } from "@/lib/site";
 import { PostHeader } from "@/components/blog/post-header";
 import { PostFooter } from "@/components/blog/post-footer";
@@ -11,8 +16,11 @@ import "./blog-content.css";
 
 marked.setOptions({ gfm: true, breaks: false });
 
-// Every post is known at build time; any other slug is a 404.
-export const dynamicParams = false;
+type PostParams = { params: Promise<{ lang: string; slug: string }> };
+
+// Articles exist only in Uzbek: the Russian and English site shows the same text, so
+// search engines are always pointed at the Uzbek address.
+const articleUrl = (slug: string) => absoluteUrl("uz", `/blog/${slug}`);
 
 function snippet(markdown: string, len = 160): string {
   const text = (marked.parse(markdown) as string)
@@ -29,19 +37,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  const post = getPostBySlug(params.slug);
+}: PostParams): Promise<Metadata> {
+  const post = getPostBySlug((await params).slug);
   if (!post) return {};
 
-  const url = `${BASE_URL}/blog/${post.slug}`;
+  const url = articleUrl(post.slug);
+  const image = `/uz/blog/${post.slug}/opengraph-image`;
   const description = snippet(post.content);
   const publishedTime = post.date;
   const modifiedTime = post.updated;
 
   return {
-    title: post.title,
+    title: { absolute: `${post.title} · Shohruz Isroilov` },
     description,
     authors: [{ name: "Shohruz Isroilov", url: BASE_URL }],
     alternates: { canonical: url },
@@ -54,23 +61,23 @@ export async function generateMetadata({
       type: "article",
       publishedTime,
       modifiedTime,
-      authors: ["Shohruz Isroilov"],
+      authors: [`${BASE_URL}/about`],
+      images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description,
-      creator: "@shohruzdev",
+      images: [image],
     },
   };
 }
 
 export default async function BlogPostPage({
   params,
-}: {
-  params: { slug: string };
-}) {
-  const { slug } = params;
+}: PostParams) {
+  const { lang, slug } = await params;
+  const language: Language = isLanguage(lang) ? lang : "uz";
 
   const post = getPostBySlug(slug);
   const allPosts = getPosts();
@@ -81,47 +88,32 @@ export default async function BlogPostPage({
     marked.parse(post.content) as string,
   );
 
-  const postUrl = `${BASE_URL}/blog/${post.slug}`;
+  const postUrl = articleUrl(post.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: snippet(post.content),
-    image: `${postUrl}/opengraph-image`,
+    image: `${BASE_URL}/uz/blog/${post.slug}/opengraph-image`,
     inLanguage: "uz",
-    author: { "@type": "Person", "@id": `${BASE_URL}/#person`, name: "Shohruz Isroilov", url: BASE_URL },
+    author: { "@type": "Person", ...PERSON, name: "Shohruz Isroilov", url: `${BASE_URL}/about` },
     datePublished: post.date,
     dateModified: post.updated,
     url: postUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
-    publisher: {
-      "@type": "Person",
-      "@id": `${BASE_URL}/#person`,
-      name: "Shohruz Isroilov",
-      url: BASE_URL,
-    },
-  };
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
-    ],
+    publisher: PERSON,
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbs(
+          language,
+          { name: getDictionary(language).blog.title, path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` }
+        )}
       />
       <PostProgress />
       <article className="pb-20 pt-8 md:pb-32 md:pt-12">
@@ -130,6 +122,7 @@ export default async function BlogPostPage({
 
           {/* Content */}
           <div
+            lang="uz"
             className="blog-content max-w-none"
             dangerouslySetInnerHTML={{ __html: contentHtml }}
           />

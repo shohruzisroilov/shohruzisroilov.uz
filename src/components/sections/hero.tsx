@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
-import { CONTACT_URL } from "@/lib/site";
+import { ContactLink } from "@/components/ui/contact-link";
+import { LocaleLink } from "@/components/ui/locale-link";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -19,13 +19,13 @@ export function Hero() {
         <div className="mt-8 md:mt-auto md:pt-12">
           <p className="max-w-[31rem] text-lead">{t.hero.offer}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <ContactLink place="hero" className="btn btn-primary">
               <BrandIcon path={LOGO.telegram} size={18} />
               {t.hero.contact}
-            </a>
-            <Link href="/services" className="btn btn-secondary">
+            </ContactLink>
+            <LocaleLink href="/services" className="btn btn-secondary">
               {t.hero.seeServices}
-            </Link>
+            </LocaleLink>
           </div>
           <div className="-ml-3 mt-7 flex">
             {SOCIALS.map((s) => (
@@ -47,7 +47,7 @@ export function Hero() {
       <div className="relative order-first aspect-[5/4] overflow-hidden rounded-lg md:order-2 md:col-span-5 md:aspect-[4/5] md:h-full md:w-full">
         <Image
           src="/images/shohruz-isroilov.jpg"
-          alt="Shohruz Isroilov"
+          alt={t.hero.name}
           fill
           priority
           sizes="(min-width: 1240px) 485px, (min-width: 768px) 40vw, 100vw"

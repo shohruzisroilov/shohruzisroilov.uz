@@ -1,17 +1,19 @@
-import { format as formatFns } from "date-fns";
-import { uz, ru, enUS } from "date-fns/locale";
-
-export type Language = "uz" | "ru" | "en";
-
-export const LANGUAGES: { code: Language; label: string }[] = [
-  { code: "uz", label: "O'zbek" },
-  { code: "ru", label: "Русский" },
-  { code: "en", label: "English" },
-];
+import type { Language } from "./config";
 
 export const translations = {
   uz: {
+    meta: {
+      siteTitle: "Shohruz Isroilov · Biznes uchun IT va marketing",
+      siteText: "Biznesingizga IT va marketing: sayt, Telegram bot, AI bilan avtomatlashtirish, SEO va AI qidiruv. Koddan marketinggacha hamma ishni o'zim qilaman.",
+      aboutText: "Shohruz Isroilov: SEO marketing mutaxassisi, ex web developer. Ishlagan joylarim, ta'limim va hozir nima qilayotganim.",
+      servicesTitle: "IT va marketing xizmatlari",
+      servicesText: "Biznes uchun sayt, mobil ilova, Telegram bot, web dizayn, AI avtomatlashtirish, IT konsalting, SEO va digital marketing. Narxi ish boshlanishidan oldin kelishiladi.",
+      projectsText: "Shohruz Isroilov loyihalari. KirilLotin.uz: o'zbekcha matn va Word, Excel, PowerPoint fayllarni kirill va lotin o'rtasida o'giradigan bepul sayt.",
+      blogText: "Shohruz Isroilov blogi: o'rganganlarim va o'zim chiqargan xulosalar. Hamma maqolalar shu yerda, eng yangisi yuqorida.",
+      privacyText: "shohruzisroilov.uz saytida qanday ma'lumot yig'iladi va uni qanday o'chirib qo'yish mumkin.",
+    },
     nav: {
+      skip: "Asosiy qismga o'tish",
       about: "Men haqimda",
       blog: "Blog",
       services: "Xizmatlar",
@@ -71,6 +73,28 @@ export const translations = {
     servicesPage: {
       title: "Xizmatlar",
       text: "Biznesingizga kerak bo'lgan IT va marketing ishlarini o'zim qilib beraman.",
+      ask: "Shu haqida yozish",
+    },
+    faq: {
+      title: "Ko'p so'raladigan savollar",
+      items: [
+        { question: "Narxi qancha bo'ladi?", answer: "Ish hajmiga qarab har xil. Telegram'da nima kerakligini yozasiz, ish boshlanishidan oldin narxini ham, muddatini ham kelishib olamiz." },
+        { question: "Ishni boshlash uchun mendan nima kerak?", answer: "Biznesingiz nima bilan shug'ullanishini va sizga nima kerakligini yozing. Saytingiz yoki Telegram kanalingiz bo'lsa, havolasini ham yuboring." },
+        { question: "Saytim bor, faqat SEO qilib bera olasizmi?", answer: "Ha. Avval saytingizni ko'rib chiqaman, keyin nimani tuzatish kerakligini aytaman." },
+        { question: "SEO natijasi qachon ko'rinadi?", answer: "Odatda bir necha oy kerak bo'ladi. Google'da birinchi o'rinni hech kim kafolatlay olmaydi, shuning uchun men ham bunday va'da bermayman." },
+        { question: "GEO nima?", answer: "ChatGPT yoki Gemini kabi AI javob berganda sizning biznesingizni ham aytishi uchun qilinadigan ish. SEO oddiy qidiruv uchun bo'lsa, GEO AI qidiruv uchun." },
+      ],
+    },
+    privacy: {
+      title: "Maxfiylik",
+      updated: "Oxirgi yangilanish: 2026-yil 28-dekabr",
+      sections: [
+        { title: "Nimani so'ramayman", text: "Saytda forma ham, ro'yxatdan o'tish ham yo'q. Ismingiz, telefoningiz yoki emailingiz so'ralmaydi." },
+        { title: "Statistika", text: "Qaysi sahifalar ochilayotganini bilish uchun Google Analytics va Vercel Analytics ishlatiladi. Ular qurilma turi, taxminiy joylashuv, ochilgan sahifalar va bosilgan tugmalarni ko'rsatadi. Google Analytics brauzeringizga cookie qo'yadi. Yevropa Iqtisodiy Hududi, Buyuk Britaniya va Shveytsariyada bu cookie o'chirib qo'yilgan." },
+        { title: "Til va rejim", text: "Birinchi kirganingizda til mamlakatingizga qarab ochiladi. O'zingiz tanlagan til va yorug' yoki tungi rejim brauzeringizda saqlanadi." },
+        { title: "Telegram", text: "Telegram'da yozsangiz, xabaringiz menga keladi va suhbat Telegram'ning o'z qoidalari bo'yicha saqlanadi." },
+        { title: "Statistikani xohlamasangiz", text: "Brauzer sozlamalarida cookie'larni o'chirib qo'ying, sayt baribir ishlaydi. Savolingiz bo'lsa, Telegram'da yozing." },
+      ],
     },
     about: {
       title: "Men haqimda",
@@ -104,26 +128,25 @@ export const translations = {
     contact: {
       title: "Loyihangiz bormi?",
       text: "Telegram'da qisqacha yozing: biznesingiz nima bilan shug'ullanadi va sizga nima kerak, sayt yoki marketing. O'zim javob beraman.",
+      draft: "Salom, Shohruz! Saytingizdan yozyapman.",
+      serviceDraft: "Salom, Shohruz! Saytingizdan yozyapman. Menga kerak: {service}.",
     },
     latestPosts: {
       title: "So'nggi maqolalar",
-      subtitle: "Blogda oxirgi yozganlarim",
       viewAll: "Barchasini ko'rish",
     },
     blog: {
       title: "Blog",
-      subtitle: "",
       noPosts: "Hali maqola yo'q. Tez orada yozaman.",
-      telegramTitle: "Telegram kanali",
       telegramDesc: "Yangi maqolalarimni birinchi bo'lib",
       telegramChannelName: "@shohruzisroilov",
       telegramDescEnd: " kanalida o'qing.",
-      joinChannel: "Kanalga qo'shilish",
-      breadcrumb: "Blog",
       previous: "Oldingi",
       next: "Keyingi",
       allPosts: "Barcha maqolalar",
       foundMistake: "Xato topdingizmi yoki fikringiz bormi? Yozing:",
+      uzbekOnly: "",
+      uzbekOnlyList: "",
     },
     projects: {
       title: "Loyihalar",
@@ -142,7 +165,6 @@ export const translations = {
       imageAlt: "KirilLotin.uz bosh sahifasi: chapda kirillcha matn, o'ngda lotinchasi",
     },
     footer: {
-      bio: "",
       explore: "Bo'limlar",
       contact: "Aloqa",
       home: "Bosh sahifa",
@@ -157,7 +179,18 @@ export const translations = {
     },
   },
   ru: {
+    meta: {
+      siteTitle: "Шохруз Исроилов · IT и маркетинг для бизнеса",
+      siteText: "IT и маркетинг для бизнеса: сайты, Telegram-боты, автоматизация с AI, SEO и AI-поиск. Всё, от кода до маркетинга, делаю сам.",
+      aboutText: "Шохруз Исроилов: специалист по SEO-маркетингу, в прошлом веб-разработчик. Где работал, где учился и чем занимаюсь сейчас.",
+      servicesTitle: "Услуги: IT и маркетинг",
+      servicesText: "Сайты, мобильные приложения, Telegram-боты, веб-дизайн, автоматизация с AI, IT-консалтинг, SEO и digital-маркетинг для бизнеса. О цене договариваемся до начала работы.",
+      projectsText: "Проекты Шохруза Исроилова. KirilLotin.uz: бесплатный сайт, который переводит узбекский текст и файлы Word, Excel, PowerPoint между кириллицей и латиницей.",
+      blogText: "Блог Шохруза Исроилова: чему учусь и к каким выводам прихожу. Все статьи здесь, самые новые сверху.",
+      privacyText: "Какие данные собирает сайт shohruzisroilov.uz и как это отключить.",
+    },
     nav: {
+      skip: "Перейти к содержанию",
       about: "Обо мне",
       blog: "Блог",
       services: "Услуги",
@@ -217,6 +250,28 @@ export const translations = {
     servicesPage: {
       title: "Услуги",
       text: "Сам делаю для вашего бизнеса то, что нужно в IT и маркетинге.",
+      ask: "Написать об этом",
+    },
+    faq: {
+      title: "Частые вопросы",
+      items: [
+        { question: "Сколько это стоит?", answer: "Зависит от объёма работы. Напишите в Telegram, что вам нужно, и до начала работы договоримся о цене и сроках." },
+        { question: "Что нужно от меня для старта?", answer: "Напишите, чем занимается ваш бизнес и что вам нужно. Если есть сайт или Telegram-канал, пришлите ссылку." },
+        { question: "Сайт уже есть. Можно заказать только SEO?", answer: "Да. Сначала посмотрю ваш сайт, потом скажу, что нужно исправить." },
+        { question: "Когда будет виден результат SEO?", answer: "Обычно нужно несколько месяцев. Первое место в Google никто не может гарантировать, поэтому и я такого не обещаю." },
+        { question: "Что такое GEO?", answer: "Это работа над тем, чтобы ChatGPT, Gemini и другие AI называли ваш бизнес в своих ответах. SEO нужно для обычного поиска, GEO для AI-поиска." },
+      ],
+    },
+    privacy: {
+      title: "Конфиденциальность",
+      updated: "Последнее обновление: 28 декабря 2026",
+      sections: [
+        { title: "Чего я не спрашиваю", text: "На сайте нет ни форм, ни регистрации. Имя, телефон и email не запрашиваются." },
+        { title: "Статистика", text: "Чтобы понимать, какие страницы открывают, сайт использует Google Analytics и Vercel Analytics. Они показывают тип устройства, примерное местоположение, открытые страницы и нажатые кнопки. Google Analytics ставит cookie в ваш браузер. В Европейской экономической зоне, Великобритании и Швейцарии эти cookie отключены." },
+        { title: "Язык и тема", text: "При первом входе язык выбирается по вашей стране. Выбранный вами язык и светлая или тёмная тема хранятся в вашем браузере." },
+        { title: "Telegram", text: "Если вы пишете в Telegram, сообщение приходит мне, а переписка хранится по правилам самого Telegram." },
+        { title: "Если не хотите статистики", text: "Отключите cookie в настройках браузера, сайт всё равно будет работать. Если есть вопросы, напишите в Telegram." },
+      ],
     },
     about: {
       title: "Обо мне",
@@ -250,26 +305,25 @@ export const translations = {
     contact: {
       title: "Есть проект?",
       text: "Коротко напишите в Telegram: чем занимается ваш бизнес и что вам нужно, сайт или маркетинг. Отвечаю сам.",
+      draft: "Здравствуйте, Шохруз! Пишу с вашего сайта.",
+      serviceDraft: "Здравствуйте, Шохруз! Пишу с вашего сайта. Мне нужно: {service}.",
     },
     latestPosts: {
       title: "Последние статьи",
-      subtitle: "Свежие публикации из блога",
       viewAll: "Смотреть все",
     },
     blog: {
       title: "Блог",
-      subtitle: "",
       noPosts: "Пока нет статей. Заходите позже.",
-      telegramTitle: "Telegram-канал",
       telegramDesc: "Читайте мои свежие статьи первыми на канале",
       telegramChannelName: "@shohruzisroilov",
       telegramDescEnd: ".",
-      joinChannel: "Подписаться на канал",
-      breadcrumb: "Блог",
       previous: "Предыдущая",
       next: "Следующая",
       allPosts: "Все статьи",
       foundMistake: "Нашли ошибку или есть мысли? Напишите:",
+      uzbekOnly: "Статья на узбекском языке",
+      uzbekOnlyList: "Статьи пишу на узбекском.",
     },
     projects: {
       title: "Проекты",
@@ -288,7 +342,6 @@ export const translations = {
       imageAlt: "Главная страница KirilLotin.uz: слева текст на кириллице, справа на латинице",
     },
     footer: {
-      bio: "",
       explore: "Разделы",
       contact: "Контакты",
       home: "Главная",
@@ -303,7 +356,18 @@ export const translations = {
     },
   },
   en: {
+    meta: {
+      siteTitle: "Shohruz Isroilov · IT and marketing for business",
+      siteText: "IT and marketing for your business: websites, Telegram bots, AI automation, SEO and AI search. I do all of it myself, from code to marketing.",
+      aboutText: "Shohruz Isroilov: SEO marketing specialist, former web developer. Where I've worked, where I studied and what I'm doing now.",
+      servicesTitle: "IT and marketing services",
+      servicesText: "Websites, mobile apps, Telegram bots, web design, AI automation, IT consulting, SEO and digital marketing for business. We agree on the price before work starts.",
+      projectsText: "Projects by Shohruz Isroilov. KirilLotin.uz: a free site that converts Uzbek text and Word, Excel and PowerPoint files between Cyrillic and Latin.",
+      blogText: "Shohruz Isroilov's blog: what I learn and the conclusions I come to. All posts are here, newest first.",
+      privacyText: "What data shohruzisroilov.uz collects and how to turn it off.",
+    },
     nav: {
+      skip: "Skip to content",
       about: "About",
       blog: "Blog",
       services: "Services",
@@ -363,6 +427,28 @@ export const translations = {
     servicesPage: {
       title: "Services",
       text: "I do the IT and marketing work your business needs, myself.",
+      ask: "Ask about this",
+    },
+    faq: {
+      title: "Common questions",
+      items: [
+        { question: "How much does it cost?", answer: "It depends on the amount of work. Tell me on Telegram what you need, and we'll agree on the price and the deadline before I start." },
+        { question: "What do you need from me to start?", answer: "Tell me what your business does and what you need. If you have a website or a Telegram channel, send the link too." },
+        { question: "I already have a site. Can you do only the SEO?", answer: "Yes. I'll look through your site first, then tell you what needs fixing." },
+        { question: "When will I see results from SEO?", answer: "It usually takes a few months. Nobody can guarantee first place on Google, so I don't promise it either." },
+        { question: "What is GEO?", answer: "It's the work of getting AI like ChatGPT or Gemini to mention your business in its answers. SEO is for regular search, GEO is for AI search." },
+      ],
+    },
+    privacy: {
+      title: "Privacy",
+      updated: "Last updated: December 28, 2026",
+      sections: [
+        { title: "What I don't ask for", text: "The site has no forms and no sign-up. It never asks for your name, phone number or email." },
+        { title: "Statistics", text: "To see which pages people open, the site uses Google Analytics and Vercel Analytics. They show the type of device, approximate location, pages opened and buttons clicked. Google Analytics puts a cookie in your browser. In the European Economic Area, the United Kingdom and Switzerland these cookies are turned off." },
+        { title: "Language and theme", text: "On your first visit the language is chosen by your country. The language you pick and the light or dark theme are kept in your browser." },
+        { title: "Telegram", text: "If you write to me on Telegram, the message comes to me and the chat is stored under Telegram's own rules." },
+        { title: "If you don't want the statistics", text: "Turn off cookies in your browser settings; the site will still work. If you have a question, message me on Telegram." },
+      ],
     },
     about: {
       title: "About me",
@@ -396,26 +482,25 @@ export const translations = {
     contact: {
       title: "Have a project?",
       text: "Send me a short message on Telegram: what your business does and what you need, a website or marketing. I reply myself.",
+      draft: "Hi Shohruz! I'm writing from your website.",
+      serviceDraft: "Hi Shohruz! I'm writing from your website. I need: {service}.",
     },
     latestPosts: {
       title: "Latest posts",
-      subtitle: "Recent writing from the blog",
       viewAll: "View all",
     },
     blog: {
       title: "Blog",
-      subtitle: "",
       noPosts: "No posts yet. Check back soon.",
-      telegramTitle: "Telegram Channel",
       telegramDesc: "Get my latest articles first on",
       telegramChannelName: "@shohruzisroilov",
       telegramDescEnd: ".",
-      joinChannel: "Join channel",
-      breadcrumb: "Blog",
       previous: "Previous",
       next: "Next",
       allPosts: "All posts",
       foundMistake: "Found a mistake or have a thought? Write to me:",
+      uzbekOnly: "This article is in Uzbek",
+      uzbekOnlyList: "I write in Uzbek.",
     },
     projects: {
       title: "Projects",
@@ -434,7 +519,6 @@ export const translations = {
       imageAlt: "KirilLotin.uz home page: Cyrillic text on the left, Latin on the right",
     },
     footer: {
-      bio: "",
       explore: "Explore",
       contact: "Contact",
       home: "Home",
@@ -450,36 +534,6 @@ export const translations = {
   },
 };
 
-const dateLocales = {
-  uz,
-  ru,
-  en: enUS,
-};
+export type Dictionary = (typeof translations)["uz"];
 
-// Components pass the English order; these are the same dates as Uzbek and Russian write them.
-const datePatterns: Partial<Record<Language, Record<string, string>>> = {
-  uz: {
-    "MMMM d, yyyy": "yyyy-'yil' d-MMMM",
-    "MMM d, yyyy": "yyyy-'yil' d-MMMM",
-    "MMM d": "d-MMMM",
-  },
-  ru: {
-    "MMMM": "LLLL",
-    "MMMM d, yyyy": "d MMMM yyyy",
-    "MMM d, yyyy": "d MMMM yyyy",
-    "MMM d": "d MMMM",
-  },
-};
-
-export function formatDate(
-  date: Date | string | number,
-  formatStr: string,
-  lang: Language = "uz"
-): string {
-  const d = new Date(date);
-  if (isNaN(d.getTime())) return "";
-  const pattern = datePatterns[lang]?.[formatStr] ?? formatStr;
-  const text = formatFns(d, pattern, { locale: dateLocales[lang] || uz });
-  // date-fns capitalises Uzbek months; inside a date they are lowercase.
-  return lang === "uz" && pattern.includes("d-") ? text.toLowerCase() : text;
-}
+export const getDictionary = (language: Language): Dictionary => translations[language];

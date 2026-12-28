@@ -1,21 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import { stripLanguage } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
-import { CONTACT_URL } from "@/lib/site";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
+import { ContactLink } from "@/components/ui/contact-link";
+import { LocaleLink } from "@/components/ui/locale-link";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
 const ICON_BUTTON =
   "inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground transition-colors duration-200 hover:bg-foreground/[0.06]";
 
 export function Navbar() {
-  const pathname = usePathname();
+  // Without the language: "/ru/about" and "/about" are the same menu item
+  const pathname = stripLanguage(usePathname());
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
@@ -32,16 +34,20 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // While the mobile menu is open: Escape or a wider window closes it, the page behind stays put
+  // While the mobile menu is open: Escape or a wider window closes it, and the page behind
+  // neither scrolls nor takes keyboard focus
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setIsOpen(false);
     const wide = window.matchMedia("(min-width: 768px)");
     const onWide = () => wide.matches && setIsOpen(false);
+    const behind = document.querySelectorAll("main, footer");
+    behind.forEach((element) => element.setAttribute("inert", ""));
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
     return () => {
+      behind.forEach((element) => element.removeAttribute("inert"));
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", onWide);
@@ -54,7 +60,7 @@ export function Navbar() {
     { path: "/projects", label: t.nav.projects },
     { path: "/blog", label: t.nav.blog },
   ];
-  const isActive = (path: string) => pathname === path || pathname?.startsWith(`${path}/`);
+  const isActive = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
   return (
     <>
@@ -65,15 +71,15 @@ export function Navbar() {
         )}
       >
         <nav className="container-site flex h-[4.5rem] items-center justify-between gap-6">
-          <Link href="/" className="whitespace-nowrap py-2 text-lg font-bold tracking-[-0.03em]">
+          <LocaleLink href="/" className="whitespace-nowrap py-2 text-lg font-bold tracking-[-0.03em]">
             {t.hero.name}
-          </Link>
+          </LocaleLink>
 
           <div className="flex items-center gap-1">
             <ul className="mr-4 hidden items-center gap-7 md:flex">
               {navItems.map((item) => (
                 <li key={item.path}>
-                  <Link
+                  <LocaleLink
                     href={item.path}
                     aria-current={isActive(item.path) ? "page" : undefined}
                     className={cn(
@@ -84,7 +90,7 @@ export function Navbar() {
                     )}
                   >
                     {item.label}
-                  </Link>
+                  </LocaleLink>
                 </li>
               ))}
             </ul>
@@ -102,14 +108,9 @@ export function Navbar() {
               {mounted && (resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />)}
             </button>
 
-            <a
-              href={CONTACT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-sm btn-secondary ml-3 hidden lg:inline-flex"
-            >
+            <ContactLink place="header" className="btn btn-sm btn-secondary ml-3 hidden lg:inline-flex">
               {t.hero.contact}
-            </a>
+            </ContactLink>
 
             <button
               type="button"
@@ -134,14 +135,14 @@ export function Navbar() {
             <ul>
               {navItems.map((item) => (
                 <li key={item.path} className="border-b border-border">
-                  <Link
+                  <LocaleLink
                     href={item.path}
                     onClick={() => setIsOpen(false)}
                     aria-current={isActive(item.path) ? "page" : undefined}
                     className={cn("block py-5 text-heading font-bold", isActive(item.path) && "text-accent")}
                   >
                     {item.label}
-                  </Link>
+                  </LocaleLink>
                 </li>
               ))}
             </ul>
@@ -151,10 +152,10 @@ export function Navbar() {
             </div>
 
             <div className="mt-auto pt-10">
-              <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+              <ContactLink place="mobile-menu" className="btn btn-primary w-full">
                 <BrandIcon path={LOGO.telegram} size={18} />
                 {t.hero.contact}
-              </a>
+              </ContactLink>
               <div className="mt-5 flex justify-between">
                 {SOCIALS.map((s) => (
                   <a

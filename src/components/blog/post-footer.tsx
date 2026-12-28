@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LocaleLink } from "@/components/ui/locale-link";
 import { CONTACT_URL } from "@/lib/site";
 import type { PostMeta } from "@/types";
 
@@ -29,12 +29,12 @@ export function PostFooter({ slug, allPosts }: { slug: string; allPosts: PostMet
       {neighbours.length > 0 && (
         <nav className="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8">
           {neighbours.map(({ label, post }) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
+            <LocaleLink key={post.slug} href={`/blog/${post.slug}`} className="group">
               <span className="text-muted-foreground">{label}</span>
               <span className="mt-1 block text-subheading font-bold transition-colors duration-200 group-hover:text-accent">
                 {post.title}
               </span>
-            </Link>
+            </LocaleLink>
           ))}
         </nav>
       )}

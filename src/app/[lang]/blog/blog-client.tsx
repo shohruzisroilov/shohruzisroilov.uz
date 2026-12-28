@@ -13,7 +13,7 @@ export default function BlogClient({ posts }: { posts: PostMeta[] }) {
   // Posts arrive newest first, so the years come out in that order too
   const years = new Map<number, PostMeta[]>();
   posts.forEach((post) => {
-    const year = new Date(post.date).getFullYear();
+    const year = new Date(post.date).getUTCFullYear();
     years.set(year, [...(years.get(year) ?? []), post]);
   });
 
@@ -27,6 +27,7 @@ export default function BlogClient({ posts }: { posts: PostMeta[] }) {
             {t.blog.telegramChannelName}
           </a>
           {t.blog.telegramDescEnd}
+          {t.blog.uzbekOnly && ` ${t.blog.uzbekOnlyList}`}
         </p>
       </div>
 
@@ -37,7 +38,7 @@ export default function BlogClient({ posts }: { posts: PostMeta[] }) {
             <h2 className="pt-6 text-subheading text-muted-foreground lg:col-span-5">{year}</h2>
             <ul className="lg:col-span-7">
               {list.map((post) => (
-                <PostRow key={post.slug} post={post} dateFormat="MMM d" />
+                <PostRow key={post.slug} post={post} withYear={false} />
               ))}
             </ul>
           </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/layout/language-provider";
+import { ContactLink } from "@/components/ui/contact-link";
 
 /** Group names on the left. The home page lists the services by name, the services page explains each one. */
 export function ServiceGroups({ detailed = false }: { detailed?: boolean }) {
@@ -17,7 +18,17 @@ export function ServiceGroups({ detailed = false }: { detailed?: boolean }) {
               {group.items.map((item) => (
                 <div key={item.title} className="grid gap-2 border-b border-border py-6 md:grid-cols-8 md:gap-8 md:py-7">
                   <dt className="text-subheading font-bold md:col-span-3">{item.title}</dt>
-                  <dd className="text-muted-foreground md:col-span-5 md:text-lg">{item.text}</dd>
+                  <dd className="md:col-span-5">
+                    <p className="text-muted-foreground md:text-lg">{item.text}</p>
+                    <ContactLink
+                      place="services"
+                      service={item.title}
+                      aria-label={`${t.servicesPage.ask}: ${item.title}`}
+                      className="link mt-1 inline-block py-1.5"
+                    >
+                      {t.servicesPage.ask}
+                    </ContactLink>
+                  </dd>
                 </div>
               ))}
             </dl>

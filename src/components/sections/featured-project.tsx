@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LocaleLink } from "@/components/ui/locale-link";
 import { KIRILLOTIN } from "@/lib/site";
 
 /** On wide screens the screenshot runs off the left edge of the window. */
@@ -34,9 +34,9 @@ export function FeaturedProject() {
             <a href={KIRILLOTIN.site} target="_blank" rel="noopener" className="btn btn-primary">
               {t.projects.visit}
             </a>
-            <Link href="/projects" className="link">
+            <LocaleLink href="/projects" className="link">
               {t.projects.more}
-            </Link>
+            </LocaleLink>
           </div>
         </div>
       </div>

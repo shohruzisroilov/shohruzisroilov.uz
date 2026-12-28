@@ -14,7 +14,7 @@ Lekin aslida unday emas ekan.
 
 Siz biror narsada qobiliyatli bo‘lishingiz uchun o‘sha narsani boshqalardan ko‘proq bilishingiz va ko‘proq mashq qilishingizning o‘zi katta farq qiladi.
 
-### Unda nega ba’zilar tez, ba’zilar esa sekin o‘rganadi?
+## Unda nega ba’zilar tez, ba’zilar esa sekin o‘rganadi?
 
 Maktabda yoki kurslarda buni ko‘p ko‘rganmiz: ba’zilar yangi narsalarni juda tez o‘zlashtiradi, ba’zilar esa o‘rganishga qiynaladi.
 

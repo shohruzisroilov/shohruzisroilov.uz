@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/components/layout/language-provider";
+import { LocaleLink } from "@/components/ui/locale-link";
 
 interface Row {
   period: string;
@@ -41,6 +42,16 @@ export function AboutView() {
           <div className="mt-6 max-w-[38rem] space-y-5 text-lead md:mt-10">
             {t.about.story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-7">
+            {[
+              { href: "/projects", label: t.nav.projects },
+              { href: "/blog", label: t.nav.blog },
+            ].map((link) => (
+              <LocaleLink key={link.href} href={link.href} className="link py-2">
+                {link.label}
+              </LocaleLink>
             ))}
           </div>
         </div>

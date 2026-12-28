@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
-import { CONTACT_URL } from "@/lib/site";
+import { ContactLink } from "@/components/ui/contact-link";
+import { LocaleLink } from "@/components/ui/locale-link";
 
 const FOOTER_LINK =
   "inline-block py-1.5 underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-white";
 
 /** The brand's blue card: the way to get in touch, then every link of the site. */
 export function Footer() {
-  const year = new Date().getFullYear();
   const { t } = useLanguage();
 
   const pages = [
@@ -28,10 +27,10 @@ export function Footer() {
           <div className="lg:col-span-7">
             <h2 className="text-title">{t.contact.title}</h2>
             <p className="mt-5 max-w-[30rem] text-lead">{t.contact.text}</p>
-            <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8">
+            <ContactLink place="footer" className="btn btn-light mt-8">
               <BrandIcon path={LOGO.telegram} size={18} />
               {t.hero.contact}
-            </a>
+            </ContactLink>
           </div>
 
           <div className="grid grid-cols-2 gap-8 lg:col-span-4 lg:col-start-9">
@@ -40,9 +39,9 @@ export function Footer() {
               <ul>
                 {pages.map((page) => (
                   <li key={page.href}>
-                    <Link href={page.href} className={FOOTER_LINK}>
+                    <LocaleLink href={page.href} className={FOOTER_LINK}>
                       {page.label}
-                    </Link>
+                    </LocaleLink>
                   </li>
                 ))}
               </ul>
@@ -62,9 +61,14 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-16 border-t border-white/25 pt-6 text-sm md:mt-24">
-          © {year} {t.hero.name}. {t.footer.rightsReserved}
-        </p>
+        <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/25 pt-6 text-sm md:mt-24">
+          <p className="py-1.5">
+            © 2026 {t.hero.name}. {t.footer.rightsReserved}
+          </p>
+          <LocaleLink href="/privacy" className={FOOTER_LINK}>
+            {t.privacy.title}
+          </LocaleLink>
+        </div>
       </div>
     </footer>
   );
