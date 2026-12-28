@@ -26,8 +26,8 @@ export const translations = {
     hero: {
       name: "Shohruz Isroilov",
       role: "Biznes uchun IT va marketing",
-      past: "SEO marketing mutaxassisi, ex web developer",
-      offer: "Loyihangizni koddan boshlab SEO marketingigacha to'liq qilib beraman. AI bilan bu 2 barobar tezroq va 2 barobar arzonroq bo'ladi.",
+      jobTitle: "SEO marketing mutaxassisi",
+      offer: "Biznesingizga sayt, bot yoki ilova qilib beraman. Keyin mijozlar sizni Google va ChatGPT'da topishi ustida ishlayman. AI bilan bu 2 barobar tez va arzon.",
       readBlog: "Blogni o'qish",
       seeServices: "Xizmatlarni ko'rish",
       contact: "Telegram'da yozish",
@@ -207,8 +207,8 @@ export const translations = {
     hero: {
       name: "Шохруз Исроилов",
       role: "IT и маркетинг для бизнеса",
-      past: "Специалист по SEO-маркетингу, в прошлом веб-разработчик",
-      offer: "Делаю проект полностью: от кода до SEO-маркетинга. С AI это в 2 раза быстрее и в 2 раза дешевле.",
+      jobTitle: "Специалист по SEO-маркетингу",
+      offer: "Делаю для бизнеса сайты, боты и приложения. Потом работаю над тем, чтобы клиенты находили вас в Google и ChatGPT. С AI это в 2 раза быстрее и дешевле.",
       readBlog: "Читать блог",
       seeServices: "Посмотреть услуги",
       contact: "Написать в Telegram",
@@ -388,8 +388,8 @@ export const translations = {
     hero: {
       name: "Shohruz Isroilov",
       role: "IT and marketing for businesses",
-      past: "SEO marketing specialist, ex web developer",
-      offer: "I take your project all the way, from code to SEO marketing. With AI it's 2x faster and costs half as much.",
+      jobTitle: "SEO marketing specialist",
+      offer: "I build websites, bots and apps for your business. Then I work on getting customers to find you on Google and ChatGPT. With AI it's 2x faster at half the cost.",
       readBlog: "Read the blog",
       seeServices: "See services",
       contact: "Message me on Telegram",

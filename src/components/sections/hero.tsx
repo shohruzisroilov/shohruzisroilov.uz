@@ -24,7 +24,6 @@ export function Hero() {
         <div className="relative flex flex-grow flex-col">
           <div className="relative z-10 flex flex-grow flex-col px-5 pt-6 md:w-[52%] md:pb-10 md:pl-14 md:pr-0 md:pt-8 lg:w-1/2">
             <p className="text-subheading font-bold">{t.hero.role}</p>
-            <p className="mt-1">{t.hero.past}</p>
 
             <div className="mt-7 md:mt-auto md:pt-10">
               <p className="max-w-[30rem] text-lead">{t.hero.offer}</p>

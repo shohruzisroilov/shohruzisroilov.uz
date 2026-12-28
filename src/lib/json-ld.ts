@@ -20,7 +20,7 @@ export function siteGraph(language: Language) {
         alternateName: ["Shohruz Isroilov", "Шохруз Исроилов"],
         url: BASE_URL,
         image: `${BASE_URL}/images/shohruz-isroilov.jpg`,
-        jobTitle: t.hero.past.split(",")[0],
+        jobTitle: t.hero.jobTitle,
         description: t.meta.siteText,
         knowsAbout: t.services.groups.flatMap((group) => group.items.map((item) => item.title)),
         alumniOf: t.about.education.map((school) => ({ "@type": "EducationalOrganization", name: school.name })),
