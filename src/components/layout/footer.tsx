@@ -15,7 +15,8 @@ export function Footer() {
 
   const pages = [
     { href: "/", label: t.footer.home },
-    { href: "/#services", label: t.nav.services },
+    { href: "/about", label: t.nav.about },
+    { href: "/services", label: t.nav.services },
     { href: "/projects", label: t.footer.projects },
     { href: "/blog", label: t.footer.blog },
   ];

@@ -10,7 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL,            lastModified: latest, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${BASE_URL}/blog`,  lastModified: latest, changeFrequency: "daily",   priority: 0.9 },
+    { url: `${BASE_URL}/services`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/projects`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({

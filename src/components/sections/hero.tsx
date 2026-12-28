@@ -23,7 +23,7 @@ export function Hero() {
               <BrandIcon path={LOGO.telegram} size={18} />
               {t.hero.contact}
             </a>
-            <Link href="/#services" className="btn btn-secondary">
+            <Link href="/services" className="btn btn-secondary">
               {t.hero.seeServices}
             </Link>
           </div>

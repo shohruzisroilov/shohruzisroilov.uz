@@ -12,6 +12,7 @@ export const LANGUAGES: { code: Language; label: string }[] = [
 export const translations = {
   uz: {
     nav: {
+      about: "Men haqimda",
       blog: "Blog",
       services: "Xizmatlar",
       projects: "Loyihalar",
@@ -44,21 +45,51 @@ export const translations = {
         note: "Bu namuna. Maqsad: mijoz qidirganda siz chiqishingiz.",
       },
       listTitle: "Nima qilib beraman",
+      more: "Xizmatlar haqida batafsil",
       groups: [
         {
           title: "IT",
           items: [
-            { title: "Sayt", text: "Loyihangiz kodini yozaman va saytni ishga tushiraman." },
-            { title: "Avtomatlashtirish", text: "Har kuni qo'lda qilinadigan ishlarni AI'ga o'tkazaman. Kerak bo'lsa, biznesingizga mos AI dastur yozib beraman." },
+            { title: "Web development", text: "Biznesingiz uchun sayt yoki web ilova qilaman: kodini yozaman va ishga tushiraman." },
+            { title: "Mobil ilovalar", text: "Android va iOS uchun ilova qilaman." },
+            { title: "Telegram bot va Mini App", text: "Mijoz Telegram'dan chiqmasdan buyurtma beradigan yoki savoliga javob oladigan bot va Mini App yozaman." },
+            { title: "Web dizayn va UI/UX", text: "Sahifalar ko'rinishini chizaman, odam keraklisini tez topadigan qilib joylashtiraman." },
+            { title: "AI va avtomatlashtirish", text: "Har kuni qo'lda qilinadigan ishlarni AI'ga o'tkazaman. Kerak bo'lsa, biznesingizga mos AI dastur yozib beraman." },
+            { title: "Cloud va infratuzilma", text: "Server, domen va hostingni sozlab, loyihangizni internetga chiqaraman." },
+            { title: "IT konsalting", text: "Sizga nima kerak va nimadan boshlash kerak, ish boshlanishidan oldin maslahat beraman." },
           ],
         },
         {
           title: "Marketing",
           items: [
-            { title: "SEO marketing", text: "Mijoz Google'da qidirganda sizni topishi uchun saytingiz ustida ishlayman." },
-            { title: "AI qidiruv", text: "Odamlar ChatGPT'dan so'raganda ham sizning nomingiz chiqishi ustida ishlayman." },
+            { title: "SEO va GEO", text: "Mijoz Google'da qidirsa ham, ChatGPT'dan so'rasa ham sizni topishi ustida ishlayman." },
+            { title: "Digital marketing", text: "Biznesingizni internetda tanitish va yangi mijoz olib kelish ustida ishlayman." },
           ],
         },
+      ],
+    },
+    servicesPage: {
+      title: "Xizmatlar",
+      text: "Biznesingizga kerak bo'lgan IT va marketing ishlarini o'zim qilib beraman.",
+    },
+    about: {
+      title: "Men haqimda",
+      story: [
+        "Ismim Shohruz Isroilov. Biznesga IT va marketing qilib beraman: sayt yozaman, qo'lda qilinadigan ishlarni AI'ga o'tkazaman va mijoz sizni Google'da topishi ustida ishlayman.",
+        "Oldin web developer bo'lib ishlaganman, avval frilansda, keyin Toshkentdagi ikkita kompaniyada. Shuning uchun saytning kodini ham, SEO'sini ham o'zim qilaman.",
+        "Hozir o'z loyiham KirilLotin.uz ustida ham ishlayapman. O'rganganlarimni blogda va Telegram kanalimda yozib boraman.",
+      ],
+      workTitle: "Ishlagan joylarim",
+      jobs: [
+        { period: "Hozir", name: "O'zim uchun ishlayman", role: "IT va marketing", text: "Biznesga sayt, avtomatlashtirish va SEO qilib beraman. KirilLotin.uz'ni rivojlantiryapman." },
+        { period: "2026-\u2060yil iyul – sentabr", name: "Smart Ware", role: "Web developer, Toshkent", text: "" },
+        { period: "2025-\u2060yil iyul – 2026-\u2060yil iyun", name: "IT Investments Center", role: "Web developer, Toshkent", text: "Saytlar, o'quv platformasi, striming va admin panellarning frontend qismini yozdim. 5 tadan ortiq loyihani topshirdik." },
+        { period: "2023-\u2060yil iyun – 2025-\u2060yil iyun", name: "Frilans", role: "Web developer, masofadan", text: "React, Next.js va Node.js'da sayt va ilovalar qildim." },
+      ],
+      educationTitle: "Ta'lim",
+      education: [
+        { period: "2021 – 2025", name: "Toshkent axborot texnologiyalari universiteti (TATU)", role: "Dasturiy injiniring, bakalavr", text: "" },
+        { period: "2022 – 2023", name: "Open Web Academy", role: "Frontend dasturlash kursi", text: "" },
       ],
     },
     work: {
@@ -96,6 +127,9 @@ export const translations = {
     },
     projects: {
       title: "Loyihalar",
+      founder: "Men founder bo'lgan loyihalar",
+      clients: "Mijozlar uchun qilganlarim",
+      company: "Kompaniyalarda qatnashgan loyihalarim",
       text: "O'zbekcha matnni kirilldan lotinga, lotindan kirillga o'girib beradigan bepul sayt. Birinchi versiyasini 2026-\u2060yil martda yozganman, hozir ham ustida ishlayapman.",
       features: [
         "Word, Excel va PowerPoint fayllarni ham o'giradi",
@@ -124,6 +158,7 @@ export const translations = {
   },
   ru: {
     nav: {
+      about: "Обо мне",
       blog: "Блог",
       services: "Услуги",
       projects: "Проекты",
@@ -156,21 +191,51 @@ export const translations = {
         note: "Это пример. Цель: чтобы клиент находил вас, когда ищет.",
       },
       listTitle: "Что я делаю",
+      more: "Подробнее об услугах",
       groups: [
         {
           title: "IT",
           items: [
-            { title: "Сайт", text: "Пишу код проекта и запускаю сайт." },
-            { title: "Автоматизация", text: "Передаю AI работу, которую каждый день делают вручную. Если нужно, пишу AI-программу под ваш бизнес." },
+            { title: "Веб-разработка", text: "Делаю для бизнеса сайты и веб-приложения: пишу код и запускаю." },
+            { title: "Мобильные приложения", text: "Делаю приложения для Android и iOS." },
+            { title: "Telegram-боты и Mini App", text: "Пишу ботов и Mini App, где клиент заказывает или получает ответ, не выходя из Telegram." },
+            { title: "Веб-дизайн и UI/UX", text: "Рисую страницы и располагаю всё так, чтобы человек быстро находил нужное." },
+            { title: "AI и автоматизация", text: "Передаю AI работу, которую каждый день делают вручную. Если нужно, пишу AI-программу под ваш бизнес." },
+            { title: "Cloud и инфраструктура", text: "Настраиваю сервер, домен и хостинг и вывожу проект в интернет." },
+            { title: "IT-консалтинг", text: "До начала работы советую, что вам нужно и с чего начать." },
           ],
         },
         {
           title: "Маркетинг",
           items: [
-            { title: "SEO-маркетинг", text: "Работаю над тем, чтобы клиенты находили вас, когда ищут в Google." },
-            { title: "AI-поиск", text: "Работаю над тем, чтобы ваше имя звучало и в ответах ChatGPT." },
+            { title: "SEO и GEO", text: "Работаю над тем, чтобы клиент находил вас и в Google, и в ответах ChatGPT." },
+            { title: "Digital-маркетинг", text: "Работаю над тем, чтобы о вашем бизнесе узнавали в интернете и приходили новые клиенты." },
           ],
         },
+      ],
+    },
+    servicesPage: {
+      title: "Услуги",
+      text: "Сам делаю для вашего бизнеса то, что нужно в IT и маркетинге.",
+    },
+    about: {
+      title: "Обо мне",
+      story: [
+        "Меня зовут Шохруз Исроилов. Делаю для бизнеса IT и маркетинг: пишу сайты, передаю AI ручную работу и работаю над тем, чтобы клиенты находили вас в Google.",
+        "Раньше я работал веб-разработчиком: сначала на фрилансе, потом в двух компаниях в Ташкенте. Поэтому и код сайта, и его SEO делаю сам.",
+        "Сейчас работаю и над своим проектом KirilLotin.uz. О том, чему научился, пишу в блоге и в Telegram-канале.",
+      ],
+      workTitle: "Где я работал",
+      jobs: [
+        { period: "Сейчас", name: "Работаю на себя", role: "IT и маркетинг", text: "Делаю для бизнеса сайты, автоматизацию и SEO. Развиваю KirilLotin.uz." },
+        { period: "июль – сентябрь 2026", name: "Smart Ware", role: "Веб-разработчик, Ташкент", text: "" },
+        { period: "июль 2025 – июнь 2026", name: "IT Investments Center", role: "Веб-разработчик, Ташкент", text: "Писал фронтенд сайтов, учебной платформы, стриминга и админ-панелей. Сдали больше 5 проектов." },
+        { period: "июнь 2023 – июнь 2025", name: "Фриланс", role: "Веб-разработчик, удалённо", text: "Делал сайты и приложения на React, Next.js и Node.js." },
+      ],
+      educationTitle: "Образование",
+      education: [
+        { period: "2021 – 2025", name: "Ташкентский университет информационных технологий (ТУИТ)", role: "Программная инженерия, бакалавр", text: "" },
+        { period: "2022 – 2023", name: "Open Web Academy", role: "Курс фронтенд-разработки", text: "" },
       ],
     },
     work: {
@@ -208,6 +273,9 @@ export const translations = {
     },
     projects: {
       title: "Проекты",
+      founder: "Проекты, где я основатель",
+      clients: "Сделал для клиентов",
+      company: "Проекты компаний, в которых я участвовал",
       text: "Бесплатный сайт, который переводит узбекский текст с кириллицы на латиницу и обратно. Первую версию я написал в марте 2026 года и до сих пор над ним работаю.",
       features: [
         "Переводит и файлы Word, Excel и PowerPoint",
@@ -236,6 +304,7 @@ export const translations = {
   },
   en: {
     nav: {
+      about: "About",
       blog: "Blog",
       services: "Services",
       projects: "Projects",
@@ -268,21 +337,51 @@ export const translations = {
         note: "This is an example. The goal: clients see you when they search.",
       },
       listTitle: "What I do",
+      more: "More about the services",
       groups: [
         {
           title: "IT",
           items: [
-            { title: "Website", text: "I write the code for your project and launch the site." },
-            { title: "Automation", text: "I hand the work you do by hand every day over to AI. If you need it, I build an AI tool for your business." },
+            { title: "Web development", text: "I build websites and web apps for your business: I write the code and launch them." },
+            { title: "Mobile development", text: "I build apps for Android and iOS." },
+            { title: "Telegram bots and Mini Apps", text: "I build bots and Mini Apps where clients order or get answers without leaving Telegram." },
+            { title: "Web design and UI/UX", text: "I design the pages and lay them out so people quickly find what they need." },
+            { title: "AI and automation", text: "I hand the work you do by hand every day over to AI. If you need it, I build an AI tool for your business." },
+            { title: "Cloud and infrastructure", text: "I set up the server, domain and hosting and put your project online." },
+            { title: "IT consulting", text: "Before any work starts, I advise you on what you need and where to begin." },
           ],
         },
         {
           title: "Marketing",
           items: [
-            { title: "SEO marketing", text: "I work on your site so clients find you when they search on Google." },
-            { title: "AI search", text: "I work on getting your name into ChatGPT's answers too." },
+            { title: "SEO and GEO", text: "I work on clients finding you both on Google and in ChatGPT's answers." },
+            { title: "Digital marketing", text: "I work on getting your business known online and bringing in new clients." },
           ],
         },
+      ],
+    },
+    servicesPage: {
+      title: "Services",
+      text: "I do the IT and marketing work your business needs, myself.",
+    },
+    about: {
+      title: "About me",
+      story: [
+        "I'm Shohruz Isroilov. I do IT and marketing for businesses: I build websites, hand manual work over to AI, and work on getting you found on Google.",
+        "I used to be a web developer, first freelancing and then at two companies in Tashkent. That's why I do both the code and the SEO of a site myself.",
+        "I'm also working on my own project, KirilLotin.uz. I write about what I learn on the blog and in my Telegram channel.",
+      ],
+      workTitle: "Where I've worked",
+      jobs: [
+        { period: "Now", name: "Working for myself", role: "IT and marketing", text: "I do websites, automation and SEO for businesses, and I'm growing KirilLotin.uz." },
+        { period: "Jul – Sep 2026", name: "Smart Ware", role: "Web developer, Tashkent", text: "" },
+        { period: "Jul 2025 – Jun 2026", name: "IT Investments Center", role: "Web developer, Tashkent", text: "I wrote the frontend of websites, a learning platform, streaming and admin panels. We delivered more than 5 projects." },
+        { period: "Jun 2023 – Jun 2025", name: "Freelance", role: "Web developer, remote", text: "I built websites and apps with React, Next.js and Node.js." },
+      ],
+      educationTitle: "Education",
+      education: [
+        { period: "2021 – 2025", name: "Tashkent University of Information Technologies (TUIT)", role: "Software Engineering, bachelor's degree", text: "" },
+        { period: "2022 – 2023", name: "Open Web Academy", role: "Frontend development course", text: "" },
       ],
     },
     work: {
@@ -320,6 +419,9 @@ export const translations = {
     },
     projects: {
       title: "Projects",
+      founder: "Projects I founded",
+      clients: "Built for clients",
+      company: "Company projects I worked on",
       text: "A free website that converts Uzbek text from Cyrillic to Latin and back. I wrote the first version in March 2026 and I'm still working on it.",
       features: [
         "Converts Word, Excel and PowerPoint files too",

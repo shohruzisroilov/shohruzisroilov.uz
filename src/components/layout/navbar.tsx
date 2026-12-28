@@ -49,7 +49,8 @@ export function Navbar() {
   }, [isOpen]);
 
   const navItems = [
-    { path: "/#services", label: t.nav.services },
+    { path: "/about", label: t.nav.about },
+    { path: "/services", label: t.nav.services },
     { path: "/projects", label: t.nav.projects },
     { path: "/blog", label: t.nav.blog },
   ];
