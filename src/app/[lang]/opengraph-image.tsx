@@ -25,7 +25,7 @@ export default async function Image({ params }: LangParams) {
         }}
       >
         <div style={{ fontSize: 84, fontWeight: 800, color: "#EAF0FF", marginBottom: 20 }}>{hero.name}</div>
-        <div style={{ fontSize: 34, color: "#A9B6D6" }}>{hero.role}</div>
+        <div style={{ fontSize: 34, color: "#A9B6D6" }}>{hero.tagline}</div>
       </div>
     ),
     { ...size, fonts: await ogFonts() }
