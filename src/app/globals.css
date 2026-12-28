@@ -14,10 +14,10 @@
   --accent-hover: 15 54 214;
   --accent-foreground: 255 255 255;
   --border: rgb(11 21 48 / 0.14);
+  --tile: 255 255 255;
 
-  /* The one dark section of a page; a step lighter than the page in dark mode */
+  /* The dark sections of a page; a step lighter than the page in dark mode */
   --panel: 11 21 48;
-  --panel-raised: 24 37 76;
 }
 
 .dark {
@@ -29,9 +29,9 @@
   --accent-hover: 139 162 255;
   --accent-foreground: 11 21 48;
   --border: rgb(234 240 255 / 0.16);
+  --tile: 18 30 64;
 
   --panel: 18 30 64;
-  --panel-raised: 32 47 92;
 }
 
 @layer base {
@@ -108,9 +108,40 @@
   .btn-light {
     @apply bg-white text-[#0B1530] hover:bg-[#DBE5FF];
   }
+  .btn-outline-light {
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+    @apply text-white hover:bg-white/10;
+  }
   .btn-light:focus-visible,
   .on-blue :focus-visible {
     outline-color: #fff;
+  }
+
+  /* The name fills the width of the hero: that width divided by the width of the name in em,
+     which differs per language (--name-em). On phones the name takes two lines. */
+  .hero {
+    --name-size: min(calc((100vw - 4rem) / 3.75), 6rem);
+  }
+  .hero:lang(ru) {
+    --name-size: min(calc((100vw - 4rem) / 4.6), 6rem);
+  }
+  .hero-name {
+    font-size: var(--name-size);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+  }
+  @media (min-width: 768px) {
+    .hero,
+    .hero:lang(ru) {
+      --name-size: calc((min(100vw - 1.5rem, 1400px) - 7rem) / var(--name-em));
+    }
+    .hero-name {
+      white-space: nowrap;
+    }
+    /* However tall the window is, the hair only touches the lower edge of the letters */
+    .hero-portrait {
+      top: calc(var(--name-size) * -0.33);
+    }
   }
 
   /* Off screen until reached with the Tab key */
@@ -138,10 +169,6 @@
   .animate-result {
     animation: result-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-
-  .animate-loading {
-    animation: loading 1.2s ease-in-out infinite;
-  }
 }
 
 @keyframes fade-in {
@@ -158,11 +185,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-@keyframes loading {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(300%); }
 }
 
 ::selection {

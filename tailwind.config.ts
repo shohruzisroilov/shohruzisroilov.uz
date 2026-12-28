@@ -18,7 +18,8 @@ const config: Config = {
           foreground: channel("accent-foreground"),
         },
         border: "var(--border)",
-        panel: { DEFAULT: channel("panel"), raised: channel("panel-raised") },
+        tile: channel("tile"),
+        panel: channel("panel"),
         // Fixed brand colours, for the sections that look the same in both themes
         brand: {
           blue: "#1746FF",

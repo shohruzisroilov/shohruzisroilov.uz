@@ -1,4 +1,5 @@
 import matter from "gray-matter";
+import { marked } from "marked";
 import type { Post, PostMeta } from "@/types";
 
 type MarkdownContext = {
@@ -14,6 +15,19 @@ const files = (
   }
 ).context("../content/blog", false, /^\.\/.*\.md$/);
 
+/** The start of a markdown text without its formatting, cut after a sentence or at least a word. */
+function plainStart(markdown: string, length: number): string {
+  const text = (marked.parse(markdown) as string)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= length) return text;
+  const start = text.slice(0, length);
+  const sentence = start.match(/^.*[.!?](?=\s)/)?.[0] ?? "";
+  return sentence.length > length / 2 ? sentence : start.replace(/\s+\S*$/, "") + "…";
+}
+
 function parsePost(key: string): Post & { published: boolean } {
   const slug = key.replace(/^\.\//, "").replace(/\.md$/, "");
   const { data, content } = matter(files(key));
@@ -28,6 +42,7 @@ function parsePost(key: string): Post & { published: boolean } {
     title: String(data.title),
     date,
     updated: data.updated ? new Date(data.updated).toISOString() : date,
+    excerpt: plainStart(content, 160),
     published: data.published !== false,
     content,
   };
@@ -42,7 +57,7 @@ const posts: Post[] = files
 
 /** Published posts without their body, for lists and navigation. */
 export function getPosts(): PostMeta[] {
-  return posts.map(({ slug, title, date, updated }) => ({ slug, title, date, updated }));
+  return posts.map(({ slug, title, date, updated, excerpt }) => ({ slug, title, date, updated, excerpt }));
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

@@ -1,49 +1,51 @@
 "use client";
 
 import type { PostMeta } from "@/types";
+import { PostFeature } from "@/components/blog/post-feature";
 import { PostRow } from "@/components/blog/post-row";
-import { SOCIALS } from "@/components/ui/brand-icons";
+import { BrandIcon, LOGO, SOCIALS } from "@/components/ui/brand-icons";
 import { useLanguage } from "@/components/layout/language-provider";
 
 const CHANNEL_URL = SOCIALS.find((s) => s.key === "telegram")!.href;
 
 export default function BlogClient({ posts }: { posts: PostMeta[] }) {
   const { t } = useLanguage();
-
-  // Posts arrive newest first, so the years come out in that order too
-  const years = new Map<number, PostMeta[]>();
-  posts.forEach((post) => {
-    const year = new Date(post.date).getUTCFullYear();
-    years.set(year, [...(years.get(year) ?? []), post]);
-  });
+  const [newest, ...older] = posts;
 
   return (
-    <div className="container-site min-h-[62vh] pb-20 pt-10 md:pb-32 md:pt-16">
-      <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <h1 className="text-title lg:col-span-7">{t.blog.title}</h1>
-        <p className="max-w-[28rem] text-muted-foreground lg:col-span-5 lg:pb-1.5 lg:text-lg">
-          {t.blog.telegramDesc}{" "}
-          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="link">
-            {t.blog.telegramChannelName}
+    <div className="container-site pb-20 pt-10 md:pb-32 md:pt-16">
+      <h1 className="text-display">{t.blog.title}</h1>
+      {t.blog.uzbekOnly && <p className="mt-4 text-lead text-muted-foreground">{t.blog.uzbekOnlyList}</p>}
+
+      <div className="mt-10 grid gap-3 md:mt-16 lg:grid-cols-12">
+        <section aria-label={t.latestPosts.title} className="flex lg:col-span-8">
+          {newest ? (
+            <PostFeature post={newest} headingLevel="h2" className="flex-grow" />
+          ) : (
+            <p className="py-10 text-lead text-muted-foreground">{t.blog.noPosts}</p>
+          )}
+        </section>
+
+        <aside className="on-blue flex flex-col rounded-lg bg-brand-blue p-6 text-white sm:p-10 lg:col-span-4">
+          <BrandIcon path={LOGO.telegram} size={40} />
+          <h2 className="mt-8 text-heading lg:mt-auto lg:pt-10">{t.blog.channelTitle}</h2>
+          <p className="mt-3 text-lead">{t.blog.channelText}</p>
+          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-7 self-start">
+            {t.blog.openChannel}
           </a>
-          {t.blog.telegramDescEnd}
-          {t.blog.uzbekOnly && ` ${t.blog.uzbekOnlyList}`}
-        </p>
+        </aside>
       </div>
 
-      <div className="mt-10 border-t-2 border-foreground md:mt-16">
-        {posts.length === 0 && <p className="py-10 text-lead text-muted-foreground">{t.blog.noPosts}</p>}
-        {Array.from(years, ([year, list]) => (
-          <section key={year} className="grid lg:grid-cols-12 lg:gap-8">
-            <h2 className="pt-6 text-subheading text-muted-foreground lg:col-span-5">{year}</h2>
-            <ul className="lg:col-span-7">
-              {list.map((post) => (
-                <PostRow key={post.slug} post={post} withYear={false} />
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      {older.length > 0 && (
+        <section className="mt-16 md:mt-24">
+          <h2 className="text-heading">{t.blog.older}</h2>
+          <ul className="mt-6 border-t-2 border-foreground">
+            {older.map((post) => (
+              <PostRow key={post.slug} post={post} />
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

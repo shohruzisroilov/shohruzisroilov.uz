@@ -22,15 +22,6 @@ type PostParams = { params: Promise<{ lang: string; slug: string }> };
 // search engines are always pointed at the Uzbek address.
 const articleUrl = (slug: string) => absoluteUrl("uz", `/blog/${slug}`);
 
-function snippet(markdown: string, len = 160): string {
-  const text = (marked.parse(markdown) as string)
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&[a-z]+;/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length <= len ? text : text.slice(0, len).replace(/\s+\S*$/, "") + "…";
-}
-
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
 }
@@ -43,7 +34,7 @@ export async function generateMetadata({
 
   const url = articleUrl(post.slug);
   const image = `/uz/blog/${post.slug}/opengraph-image`;
-  const description = snippet(post.content);
+  const description = post.excerpt;
   const publishedTime = post.date;
   const modifiedTime = post.updated;
 
@@ -94,7 +85,7 @@ export default async function BlogPostPage({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: snippet(post.content),
+    description: post.excerpt,
     image: `${BASE_URL}/uz/blog/${post.slug}/opengraph-image`,
     inLanguage: "uz",
     author: { "@type": "Person", ...PERSON, name: "Shohruz Isroilov", url: `${BASE_URL}/about` },
